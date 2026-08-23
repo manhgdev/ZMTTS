@@ -1,0 +1,2029 @@
+{
+  "voices": [
+    {
+      "id": "tieng-anh--af-alloy",
+      "name": "af_alloy",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-alloy.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-aoede",
+      "name": "af_aoede",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-aoede.mp3",
+      "duration": 6.9,
+      "sizeKb": 55,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-bella",
+      "name": "af_bella",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-bella.mp3",
+      "duration": 7.5,
+      "sizeKb": 59,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-heart",
+      "name": "af_heart",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-heart.mp3",
+      "duration": 7.0,
+      "sizeKb": 55,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-jessica",
+      "name": "af_jessica",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-jessica.mp3",
+      "duration": 6.4,
+      "sizeKb": 51,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-kore",
+      "name": "af_kore",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-kore.mp3",
+      "duration": 7.6,
+      "sizeKb": 60,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-nicole",
+      "name": "af_nicole",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-nicole.mp3",
+      "duration": 10.9,
+      "sizeKb": 86,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-nova",
+      "name": "af_nova",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-nova.mp3",
+      "duration": 6.8,
+      "sizeKb": 54,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-river",
+      "name": "af_river",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-river.mp3",
+      "duration": 6.2,
+      "sizeKb": 49,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-sarah",
+      "name": "af_sarah",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-sarah.mp3",
+      "duration": 6.8,
+      "sizeKb": 54,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--af-sky",
+      "name": "af_sky",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--af-sky.mp3",
+      "duration": 6.9,
+      "sizeKb": 55,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-adam",
+      "name": "am_adam",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-adam.mp3",
+      "duration": 6.8,
+      "sizeKb": 54,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-echo",
+      "name": "am_echo",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-echo.mp3",
+      "duration": 6.7,
+      "sizeKb": 53,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-eric",
+      "name": "am_eric",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-eric.mp3",
+      "duration": 6.1,
+      "sizeKb": 49,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-fenrir",
+      "name": "am_fenrir",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-fenrir.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-liam",
+      "name": "am_liam",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-liam.mp3",
+      "duration": 6.3,
+      "sizeKb": 50,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-michael",
+      "name": "am_michael",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-michael.mp3",
+      "duration": 7.8,
+      "sizeKb": 62,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-onyx",
+      "name": "am_onyx",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-onyx.mp3",
+      "duration": 6.9,
+      "sizeKb": 55,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-puck",
+      "name": "am_puck",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-puck.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--am-santa",
+      "name": "am_santa",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--am-santa.mp3",
+      "duration": 7.8,
+      "sizeKb": 62,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--arctic",
+      "name": "Arctic",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--arctic.mp3",
+      "duration": 53.6,
+      "sizeKb": 419,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--bf-alice",
+      "name": "bf_alice",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bf-alice.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bf-emma",
+      "name": "bf_emma",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bf-emma.mp3",
+      "duration": 6.6,
+      "sizeKb": 52,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bf-isabella",
+      "name": "bf_isabella",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bf-isabella.mp3",
+      "duration": 6.7,
+      "sizeKb": 53,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bf-lily",
+      "name": "bf_lily",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bf-lily.mp3",
+      "duration": 6.8,
+      "sizeKb": 54,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bm-daniel",
+      "name": "bm_daniel",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bm-daniel.mp3",
+      "duration": 6.6,
+      "sizeKb": 53,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bm-fable",
+      "name": "bm_fable",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bm-fable.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bm-george",
+      "name": "bm_george",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bm-george.mp3",
+      "duration": 7.7,
+      "sizeKb": 61,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--bm-lewis",
+      "name": "bm_lewis",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bm-lewis.mp3",
+      "duration": 7.5,
+      "sizeKb": 59,
+      "script": "Hello and welcome. Listen to our natural-sounding synthetic voice and enjoy a smooth, clear reading experience."
+    },
+    {
+      "id": "tieng-anh--brian",
+      "name": "Brian",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--brian.mp3",
+      "duration": 45.1,
+      "sizeKb": 353,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--brian-wife",
+      "name": "Brian wife",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--brian-wife.mp3",
+      "duration": 45.5,
+      "sizeKb": 356,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--bryce",
+      "name": "Bryce",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--bryce.mp3",
+      "duration": 61.2,
+      "sizeKb": 479,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--cori",
+      "name": "Cori",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--cori.mp3",
+      "duration": 46.7,
+      "sizeKb": 366,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--daden1",
+      "name": "Daden1",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--daden1.mp3",
+      "duration": 41.4,
+      "sizeKb": 324,
+      "script": "The sun was beginning to set behind the mountains as Emma walked along the quiet road. The air was cool and fresh, carrying the scent of pine trees from the nearby forest. She had spent the entire day exploring small villages and hidden trails, and although she was tired, she felt peaceful and content. In the distance, a few lights started to appear in the windows of scattered houses. Emma…"
+    },
+    {
+      "id": "tieng-anh--ibrahim",
+      "name": "Ibrahim",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--ibrahim.mp3",
+      "duration": 57.6,
+      "sizeKb": 451,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--jessica-me",
+      "name": "Jessica (Me)",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--jessica-me.mp3",
+      "duration": 53.4,
+      "sizeKb": 418,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--joe",
+      "name": "Joe",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--joe.mp3",
+      "duration": 45.5,
+      "sizeKb": 356,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--john",
+      "name": "John",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--john.mp3",
+      "duration": 52.4,
+      "sizeKb": 410,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--kristin",
+      "name": "Kristin",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--kristin.mp3",
+      "duration": 50.5,
+      "sizeKb": 395,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--kusal",
+      "name": "Kusal",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--kusal.mp3",
+      "duration": 41.5,
+      "sizeKb": 325,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--lessac",
+      "name": "Lessac",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--lessac.mp3",
+      "duration": 44.9,
+      "sizeKb": 351,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--libritts",
+      "name": "Libritts",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--libritts.mp3",
+      "duration": 45.3,
+      "sizeKb": 355,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--linda-johnson",
+      "name": "Linda Johnson",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--linda-johnson.mp3",
+      "duration": 52.7,
+      "sizeKb": 412,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--norman",
+      "name": "Norman",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--norman.mp3",
+      "duration": 48.6,
+      "sizeKb": 380,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--ryan",
+      "name": "Ryan",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--ryan.mp3",
+      "duration": 44.9,
+      "sizeKb": 351,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-anh--sam",
+      "name": "Sam",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--sam.mp3",
+      "duration": 51.9,
+      "sizeKb": 406,
+      "script": "﻿Every morning, the small town woke up slowly. The streets were quiet, and the air was cool and fresh. People opened their windows and listened to the sounds of birds singing in the trees. Some residents enjoyed a short walk before breakfast, while others sat on their porches with a cup of coffee. The town was not famous, and it was not large, but the people who lived there appreciated its…"
+    },
+    {
+      "id": "tieng-bo-dao-nha--pf-dora",
+      "name": "pf_dora",
+      "language": "Tiếng Bồ Đào Nha",
+      "audio": "audio/tieng-bo-dao-nha--pf-dora.mp3",
+      "duration": 5.1,
+      "sizeKb": 41,
+      "script": "Olá e bem-vindo. Conheça a nossa voz sintética com um som natural e agradável de ouvir."
+    },
+    {
+      "id": "tieng-bo-dao-nha--pm-alex",
+      "name": "pm_alex",
+      "language": "Tiếng Bồ Đào Nha",
+      "audio": "audio/tieng-bo-dao-nha--pm-alex.mp3",
+      "duration": 5.1,
+      "sizeKb": 41,
+      "script": "Olá e bem-vindo. Conheça a nossa voz sintética com um som natural e agradável de ouvir."
+    },
+    {
+      "id": "tieng-bo-dao-nha--pm-santa",
+      "name": "pm_santa",
+      "language": "Tiếng Bồ Đào Nha",
+      "audio": "audio/tieng-bo-dao-nha--pm-santa.mp3",
+      "duration": 5.3,
+      "sizeKb": 42,
+      "script": "Olá e bem-vindo. Conheça a nossa voz sintética com um som natural e agradável de ouvir."
+    },
+    {
+      "id": "tieng-nhat--jf-alpha",
+      "name": "jf_alpha",
+      "language": "Tiếng Nhật",
+      "audio": "audio/tieng-nhat--jf-alpha.mp3",
+      "duration": 8.4,
+      "sizeKb": 66,
+      "script": "こんにちは。私たちの音声合成をお試しください。自然で聞き取りやすい声をお届けします。"
+    },
+    {
+      "id": "tieng-nhat--jf-gongitsune",
+      "name": "jf_gongitsune",
+      "language": "Tiếng Nhật",
+      "audio": "audio/tieng-nhat--jf-gongitsune.mp3",
+      "duration": 10.0,
+      "sizeKb": 79,
+      "script": "こんにちは。私たちの音声合成をお試しください。自然で聞き取りやすい声をお届けします。"
+    },
+    {
+      "id": "tieng-nhat--jf-nezumi",
+      "name": "jf_nezumi",
+      "language": "Tiếng Nhật",
+      "audio": "audio/tieng-nhat--jf-nezumi.mp3",
+      "duration": 10.0,
+      "sizeKb": 79,
+      "script": "こんにちは。私たちの音声合成をお試しください。自然で聞き取りやすい声をお届けします。"
+    },
+    {
+      "id": "tieng-nhat--jf-tebukuro",
+      "name": "jf_tebukuro",
+      "language": "Tiếng Nhật",
+      "audio": "audio/tieng-nhat--jf-tebukuro.mp3",
+      "duration": 9.6,
+      "sizeKb": 76,
+      "script": "こんにちは。私たちの音声合成をお試しください。自然で聞き取りやすい声をお届けします。"
+    },
+    {
+      "id": "tieng-nhat--jm-kumo",
+      "name": "jm_kumo",
+      "language": "Tiếng Nhật",
+      "audio": "audio/tieng-nhat--jm-kumo.mp3",
+      "duration": 8.8,
+      "sizeKb": 69,
+      "script": "こんにちは。私たちの音声合成をお試しください。自然で聞き取りやすい声をお届けします。"
+    },
+    {
+      "id": "tieng-phap--ff-siwis",
+      "name": "ff_siwis",
+      "language": "Tiếng Pháp",
+      "audio": "audio/tieng-phap--ff-siwis.mp3",
+      "duration": 5.3,
+      "sizeKb": 42,
+      "script": "Bonjour et bienvenue. Découvrez notre voix de synthèse au son naturel et agréable à écouter."
+    },
+    {
+      "id": "tieng-trung--zf-001",
+      "name": "zf_001",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-001.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-002",
+      "name": "zf_002",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-002.mp3",
+      "duration": 7.7,
+      "sizeKb": 60,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-003",
+      "name": "zf_003",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-003.mp3",
+      "duration": 8.1,
+      "sizeKb": 64,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-004",
+      "name": "zf_004",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-004.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-005",
+      "name": "zf_005",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-005.mp3",
+      "duration": 7.7,
+      "sizeKb": 61,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-006",
+      "name": "zf_006",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-006.mp3",
+      "duration": 7.8,
+      "sizeKb": 62,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-007",
+      "name": "zf_007",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-007.mp3",
+      "duration": 7.4,
+      "sizeKb": 58,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-008",
+      "name": "zf_008",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-008.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-017",
+      "name": "zf_017",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-017.mp3",
+      "duration": 7.9,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-018",
+      "name": "zf_018",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-018.mp3",
+      "duration": 8.7,
+      "sizeKb": 68,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-019",
+      "name": "zf_019",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-019.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-021",
+      "name": "zf_021",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-021.mp3",
+      "duration": 7.4,
+      "sizeKb": 59,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-022",
+      "name": "zf_022",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-022.mp3",
+      "duration": 9.2,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-023",
+      "name": "zf_023",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-023.mp3",
+      "duration": 7.8,
+      "sizeKb": 62,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-024",
+      "name": "zf_024",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-024.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-026",
+      "name": "zf_026",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-026.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-027",
+      "name": "zf_027",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-027.mp3",
+      "duration": 7.8,
+      "sizeKb": 61,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-028",
+      "name": "zf_028",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-028.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-032",
+      "name": "zf_032",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-032.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-036",
+      "name": "zf_036",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-036.mp3",
+      "duration": 7.7,
+      "sizeKb": 61,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-038",
+      "name": "zf_038",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-038.mp3",
+      "duration": 8.9,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-039",
+      "name": "zf_039",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-039.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-040",
+      "name": "zf_040",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-040.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-042",
+      "name": "zf_042",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-042.mp3",
+      "duration": 8.8,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-043",
+      "name": "zf_043",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-043.mp3",
+      "duration": 8.6,
+      "sizeKb": 68,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-044",
+      "name": "zf_044",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-044.mp3",
+      "duration": 8.1,
+      "sizeKb": 64,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-046",
+      "name": "zf_046",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-046.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-047",
+      "name": "zf_047",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-047.mp3",
+      "duration": 8.1,
+      "sizeKb": 64,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-048",
+      "name": "zf_048",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-048.mp3",
+      "duration": 10.2,
+      "sizeKb": 80,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-049",
+      "name": "zf_049",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-049.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-051",
+      "name": "zf_051",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-051.mp3",
+      "duration": 9.3,
+      "sizeKb": 73,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-059",
+      "name": "zf_059",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-059.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-060",
+      "name": "zf_060",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-060.mp3",
+      "duration": 8.8,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-067",
+      "name": "zf_067",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-067.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-070",
+      "name": "zf_070",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-070.mp3",
+      "duration": 8.8,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-071",
+      "name": "zf_071",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-071.mp3",
+      "duration": 8.6,
+      "sizeKb": 68,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-072",
+      "name": "zf_072",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-072.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-073",
+      "name": "zf_073",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-073.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-074",
+      "name": "zf_074",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-074.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-075",
+      "name": "zf_075",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-075.mp3",
+      "duration": 9.2,
+      "sizeKb": 73,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-076",
+      "name": "zf_076",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-076.mp3",
+      "duration": 8.4,
+      "sizeKb": 66,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-077",
+      "name": "zf_077",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-077.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-078",
+      "name": "zf_078",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-078.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-079",
+      "name": "zf_079",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-079.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-083",
+      "name": "zf_083",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-083.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-084",
+      "name": "zf_084",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-084.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-085",
+      "name": "zf_085",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-085.mp3",
+      "duration": 9.4,
+      "sizeKb": 74,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-086",
+      "name": "zf_086",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-086.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-087",
+      "name": "zf_087",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-087.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-088",
+      "name": "zf_088",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-088.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-090",
+      "name": "zf_090",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-090.mp3",
+      "duration": 9.3,
+      "sizeKb": 73,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-092",
+      "name": "zf_092",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-092.mp3",
+      "duration": 7.9,
+      "sizeKb": 62,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-093",
+      "name": "zf_093",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-093.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-094",
+      "name": "zf_094",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-094.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-099",
+      "name": "zf_099",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-099.mp3",
+      "duration": 8.3,
+      "sizeKb": 66,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-xiaobei",
+      "name": "zf_xiaobei",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-xiaobei.mp3",
+      "duration": 8.6,
+      "sizeKb": 68,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-xiaoni",
+      "name": "zf_xiaoni",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-xiaoni.mp3",
+      "duration": 7.5,
+      "sizeKb": 59,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-xiaoxiao",
+      "name": "zf_xiaoxiao",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-xiaoxiao.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zf-xiaoyi",
+      "name": "zf_xiaoyi",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zf-xiaoyi.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-009",
+      "name": "zm_009",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-009.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-010",
+      "name": "zm_010",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-010.mp3",
+      "duration": 7.1,
+      "sizeKb": 56,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-011",
+      "name": "zm_011",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-011.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-012",
+      "name": "zm_012",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-012.mp3",
+      "duration": 7.3,
+      "sizeKb": 58,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-013",
+      "name": "zm_013",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-013.mp3",
+      "duration": 6.8,
+      "sizeKb": 54,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-014",
+      "name": "zm_014",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-014.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-015",
+      "name": "zm_015",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-015.mp3",
+      "duration": 7.5,
+      "sizeKb": 59,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-016",
+      "name": "zm_016",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-016.mp3",
+      "duration": 7.8,
+      "sizeKb": 61,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-020",
+      "name": "zm_020",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-020.mp3",
+      "duration": 10.2,
+      "sizeKb": 80,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-025",
+      "name": "zm_025",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-025.mp3",
+      "duration": 8.2,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-029",
+      "name": "zm_029",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-029.mp3",
+      "duration": 7.9,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-030",
+      "name": "zm_030",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-030.mp3",
+      "duration": 9.1,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-031",
+      "name": "zm_031",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-031.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-033",
+      "name": "zm_033",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-033.mp3",
+      "duration": 8.3,
+      "sizeKb": 66,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-034",
+      "name": "zm_034",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-034.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-035",
+      "name": "zm_035",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-035.mp3",
+      "duration": 9.2,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-037",
+      "name": "zm_037",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-037.mp3",
+      "duration": 9.2,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-041",
+      "name": "zm_041",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-041.mp3",
+      "duration": 7.8,
+      "sizeKb": 62,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-045",
+      "name": "zm_045",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-045.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-050",
+      "name": "zm_050",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-050.mp3",
+      "duration": 8.1,
+      "sizeKb": 64,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-052",
+      "name": "zm_052",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-052.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-053",
+      "name": "zm_053",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-053.mp3",
+      "duration": 9.8,
+      "sizeKb": 77,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-054",
+      "name": "zm_054",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-054.mp3",
+      "duration": 8.9,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-055",
+      "name": "zm_055",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-055.mp3",
+      "duration": 8.7,
+      "sizeKb": 68,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-056",
+      "name": "zm_056",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-056.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-057",
+      "name": "zm_057",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-057.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-058",
+      "name": "zm_058",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-058.mp3",
+      "duration": 7.9,
+      "sizeKb": 62,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-061",
+      "name": "zm_061",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-061.mp3",
+      "duration": 9.1,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-062",
+      "name": "zm_062",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-062.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-063",
+      "name": "zm_063",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-063.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-064",
+      "name": "zm_064",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-064.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-065",
+      "name": "zm_065",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-065.mp3",
+      "duration": 8.9,
+      "sizeKb": 70,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-066",
+      "name": "zm_066",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-066.mp3",
+      "duration": 8.3,
+      "sizeKb": 66,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-068",
+      "name": "zm_068",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-068.mp3",
+      "duration": 8.3,
+      "sizeKb": 66,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-069",
+      "name": "zm_069",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-069.mp3",
+      "duration": 8.9,
+      "sizeKb": 71,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-080",
+      "name": "zm_080",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-080.mp3",
+      "duration": 9.2,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-081",
+      "name": "zm_081",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-081.mp3",
+      "duration": 10.1,
+      "sizeKb": 80,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-082",
+      "name": "zm_082",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-082.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-089",
+      "name": "zm_089",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-089.mp3",
+      "duration": 8.4,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-091",
+      "name": "zm_091",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-091.mp3",
+      "duration": 8.5,
+      "sizeKb": 67,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-095",
+      "name": "zm_095",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-095.mp3",
+      "duration": 8.3,
+      "sizeKb": 65,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-096",
+      "name": "zm_096",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-096.mp3",
+      "duration": 8.0,
+      "sizeKb": 63,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-097",
+      "name": "zm_097",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-097.mp3",
+      "duration": 7.5,
+      "sizeKb": 59,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-098",
+      "name": "zm_098",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-098.mp3",
+      "duration": 9.3,
+      "sizeKb": 74,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-100",
+      "name": "zm_100",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-100.mp3",
+      "duration": 9.2,
+      "sizeKb": 72,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-yunjian",
+      "name": "zm_yunjian",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-yunjian.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-yunxi",
+      "name": "zm_yunxi",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-yunxi.mp3",
+      "duration": 7.0,
+      "sizeKb": 56,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-yunxia",
+      "name": "zm_yunxia",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-yunxia.mp3",
+      "duration": 7.7,
+      "sizeKb": 61,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-trung--zm-yunyang",
+      "name": "zm_yunyang",
+      "language": "Tiếng Trung",
+      "audio": "audio/tieng-trung--zm-yunyang.mp3",
+      "duration": 6.6,
+      "sizeKb": 53,
+      "script": "大家好，欢迎试听我们的智能语音合成，希望这个声音自然流畅，听起来舒服。"
+    },
+    {
+      "id": "tieng-tay-ban-nha--ef-dora",
+      "name": "ef_dora",
+      "language": "Tiếng Tây Ban Nha",
+      "audio": "audio/tieng-tay-ban-nha--ef-dora.mp3",
+      "duration": 5.0,
+      "sizeKb": 40,
+      "script": "Hola y bienvenido. Descubre nuestra voz sintética con un sonido natural y agradable."
+    },
+    {
+      "id": "tieng-tay-ban-nha--em-alex",
+      "name": "em_alex",
+      "language": "Tiếng Tây Ban Nha",
+      "audio": "audio/tieng-tay-ban-nha--em-alex.mp3",
+      "duration": 5.1,
+      "sizeKb": 41,
+      "script": "Hola y bienvenido. Descubre nuestra voz sintética con un sonido natural y agradable."
+    },
+    {
+      "id": "tieng-tay-ban-nha--em-santa",
+      "name": "em_santa",
+      "language": "Tiếng Tây Ban Nha",
+      "audio": "audio/tieng-tay-ban-nha--em-santa.mp3",
+      "duration": 5.2,
+      "sizeKb": 41,
+      "script": "Hola y bienvenido. Descubre nuestra voz sintética con un sonido natural y agradable."
+    },
+    {
+      "id": "tieng-viet--adam",
+      "name": "Adam",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--adam.mp3",
+      "duration": 49.0,
+      "sizeKb": 384,
+      "script": "“Xin chào các con vợ… Mấy nay các con vợ đã mê mệt cái giọng này của anh chưa? Ngày nào cũng nghe anh nói vài câu rồi mới chịu đi ngủ đúng không? Anh biết hết nha. Có bà còn mở video lên nghe xong giả bộ nói: ‘Trời ơi bình thường mà…’ Nhưng tối đến lại ngồi nghe hết video này tới video khác. Mà công nhận nha… Cái giọng này nó có ma lực thiệt. Nghe một lần thì thấy bình thường. Nghe nhiều lần là…"
+    },
+    {
+      "id": "tieng-viet--antoni",
+      "name": "Antoni",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--antoni.mp3",
+      "duration": 72.4,
+      "sizeKb": 567,
+      "script": "Bạn có biết việc trộm mộ thực sự trông như thế nào không? Và bạn có biết ai là người đầu tiên trong lịch sử biến việc đào bới những ngôi mộ cổ thành một \"nghề nghiệp\" kiếm sống? Nhiều người tưởng tượng những tên trộm mộ giống như trong phim: cầm đuốc đi qua những hành lang đầy cạm bẫy, né tránh những lời nguyền cổ đại và mang theo những rương vàng khổng lồ. Nhưng thực tế lại khác xa. Từ hàng…"
+    },
+    {
+      "id": "tieng-viet--ban-mai",
+      "name": "Ban Mai",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ban-mai.mp3",
+      "duration": 57.7,
+      "sizeKb": 452,
+      "script": "Ngày xưa, ở một ngôi làng nhỏ nằm bên bìa rừng, có một cậu bé nghèo tên là An sống cùng mẹ. Nhà cậu chỉ có một túp lều tranh và một mảnh vườn nhỏ, nhưng hai mẹ con luôn sống vui vẻ, chăm chỉ làm việc. Một hôm, mẹ An bị ốm nặng. Thầy lang nói rằng chỉ có lá thuốc thần mọc trên đỉnh núi cao mới cứu được bà. Nghe vậy, An không ngần ngại lên đường, dù núi cao hiểm trở và đầy thú dữ. Đi suốt ba ngày…"
+    },
+    {
+      "id": "tieng-viet--blv-bun-cha",
+      "name": "BLV Bún Chả",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--blv-bun-cha.mp3",
+      "duration": 57.2,
+      "sizeKb": 447,
+      "script": "\"Và trọng tài đã nổi còi bắt đầu trận đấu! Đội chủ nhà đang nhập cuộc đầy tự tin với những pha phối hợp ngắn ở khu vực giữa sân. Bóng được luân chuyển sang cánh phải, một đường chọc khe rất hay... Cơ hội đây rồi! Tiền đạo băng xuống đối mặt thủ môn... Sút! Ôi không, bóng đi chệch cột dọc trong gang tấc! Trận đấu đang diễn ra với tốc độ rất cao. Đội khách dù bị ép sân nhưng luôn tiềm ẩn sự nguy…"
+    },
+    {
+      "id": "tieng-viet--binh-luan-bong-da",
+      "name": "Bình luận Bóng đá",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--binh-luan-bong-da.mp3",
+      "duration": 86.0,
+      "sizeKb": 672,
+      "script": "Trong suốt hiệp một, đội chủ nhà đã chủ động nhường quyền kiểm soát bóng và kéo toàn bộ đội hình về phần sân nhà để tổ chức phòng thủ chặt chẽ. Lối chơi này tạo ra một bức tường người kiên cố, bịt kín mọi khoảng trống trước vòng cấm địa và khiến các tiền đạo của đội khách hoàn toàn bị cô lập. Tuy nhiên, bước sang hiệp hai, đội khách đã có những điều chỉnh chiến thuật rất hợp lý để hóa giải thế bế…"
+    },
+    {
+      "id": "tieng-viet--binh-luan-quan-su",
+      "name": "Bình luận Quân Sự",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--binh-luan-quan-su.mp3",
+      "duration": 46.2,
+      "sizeKb": 361,
+      "script": "Trong các chiến dịch phòng thủ, việc lựa chọn địa hình thường có vai trò quan trọng không kém sức mạnh của lực lượng tham chiến. Những khu vực có sông ngòi, đồi núi hoặc công sự kiên cố có thể giúp bên phòng thủ giảm bớt áp lực từ các đợt tấn công trực diện. Khi đối phương buộc phải di chuyển qua những tuyến đường hẹp hoặc địa hình bất lợi, tốc độ tiến quân sẽ chậm lại, tạo điều kiện cho lực…"
+    },
+    {
+      "id": "tieng-viet--bao-trung",
+      "name": "Bảo Trung",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--bao-trung.mp3",
+      "duration": 58.3,
+      "sizeKb": 456,
+      "script": "Thưa quý vị và các bạn, tiếp tục chương trình là những thông tin đáng chú ý trong nước. Theo ghi nhận từ các cơ quan chức năng, hoạt động sản xuất và kinh doanh tại nhiều địa phương đang có những tín hiệu tích cực trong những tháng gần đây. Nhiều doanh nghiệp đã tăng cường tuyển dụng lao động nhằm đáp ứng nhu cầu đơn hàng phục hồi từ các thị trường xuất khẩu lớn. Bên cạnh đó, các dự án hạ tầng…"
+    },
+    {
+      "id": "tieng-viet--capcut-nam",
+      "name": "Capcut Nam",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--capcut-nam.mp3",
+      "duration": 7.2,
+      "sizeKb": 57,
+      "script": "Đây là giọng capcut nam fix lỗi tu vi đọc thành tu sáu, xi măng đọc thành mười một măng. a thành anh, e thành em, ô thành ông. Tên giọng: CAPCUT NAM1"
+    },
+    {
+      "id": "tieng-viet--capcut-nu-1",
+      "name": "Capcut Nữ 1",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--capcut-nu-1.mp3",
+      "duration": 8.7,
+      "sizeKb": 69,
+      "script": "Đây là giọng capcut nữ fix lỗi tu vi đọc thành tu sáu, xi măng đọc thành mười một măng. a thành anh, e thành em, ô thành ông. Tên giọng: CAPCUT NỮ1"
+    },
+    {
+      "id": "tieng-viet--capcut-nu-2",
+      "name": "Capcut Nữ 2",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--capcut-nu-2.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "Đây là giọng capcut nữ fix lỗi tu vi đọc thành tu sáu, xi măng đọc thành mười một măng, a thành anh, e thành em, ô thành ông. Tên giọng: CAPCUT NỮ2"
+    },
+    {
+      "id": "tieng-viet--chau-tinh-tri",
+      "name": "Châu Tinh Trì",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--chau-tinh-tri.mp3",
+      "duration": 7.4,
+      "sizeKb": 59,
+      "script": "Chú Mười Ba à, chú bị phán tử hình rồi . Họ nói là chú cấu kết với gian dương đại đạo, buôn lậu vũ khí, đẩy bà già xuống biển và cưỡng dâm một con heo. Tôi là CHÂU TINH TRÌ, giọng nói được tạo ra bởi tool Xuân An."
+    },
+    {
+      "id": "tieng-viet--duy-onyx",
+      "name": "Duy Onyx",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--duy-onyx.mp3",
+      "duration": 52.0,
+      "sizeKb": 407,
+      "script": "Khi những con phố còn chìm trong màn sương mỏng, khu chợ truyền thống đã bắt đầu nhộn nhịp. Tiếng xe chở hàng, tiếng gọi mời của tiểu thương và tiếng cười nói của người mua hòa vào nhau, tạo nên bức tranh sinh động của một ngày mới. Các sạp rau, cá, thịt được bày biện gọn gàng với những mặt hàng tươi ngon vừa được chuyển đến trong đêm. Nhiều người tranh thủ ghé chợ trước giờ làm để chọn thực phẩm…"
+    },
+    {
+      "id": "tieng-viet--duong-tin-tuc",
+      "name": "Dương Tin Tức",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--duong-tin-tuc.mp3",
+      "duration": 61.4,
+      "sizeKb": 481,
+      "script": "Theo nội dung vụ án, từ tháng 8 năm 2023 đến tháng 10 năm 2024, bị cáo Shaileshkumar Hareshbhai Prajapati nhiều lần nhập cảnh vào Việt Nam, mang theo kim cương từ Ấn Độ nhưng không làm thủ tục khai báo hải quan theo quy định. Sau khi vào Việt Nam, số kim cương này được giao cho Nguyễn Thị Linh để tìm khách tiêu thụ. Ngày 23/10/2024, khi vừa đáp chuyến bay từ Ấn Độ xuống sân bay quốc tế Tân Sơn…"
+    },
+    {
+      "id": "tieng-viet--gia-cat-luong",
+      "name": "Gia Cát Lượng",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--gia-cat-luong.mp3",
+      "duration": 60.6,
+      "sizeKb": 474,
+      "script": "\"Các vị đều cho rằng Khổng Minh ta có thể mượn gió của trời đất. Kỳ thực, ta nào dám sai khiến thiên địa? Ta chỉ đọc được quy luật của nhật nguyệt, quan sát được sự biến chuyển của tinh tú, hiểu được lẽ vận hành của khí trời mà thôi. Binh pháp nói: kẻ thắng trận là kẻ biết thuận thiên thời, hợp địa lợi, được nhân hòa. Hỏa công đã có, chiến thuyền đã có, lòng quân đã có, chỉ còn thiếu một trận gió…"
+    },
+    {
+      "id": "tieng-viet--giong-ke-truyen-ma",
+      "name": "Giọng kể truyện Ma",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--giong-ke-truyen-ma.mp3",
+      "duration": 105.5,
+      "sizeKb": 825,
+      "script": "GIỌNG KỂ TRUYỆN MA Đêm ấy, trời mưa rất lớn. Minh đang học bài thì mất điện. Căn nhà chìm trong bóng tối, chỉ còn ánh chớp trắng lóe lên ngoài cửa sổ. Cậu thắp một cây nến và tiếp tục ngồi ở bàn học. Khoảng gần nửa đêm, Minh nghe thấy tiếng gõ cửa. \"Cộc... cộc... cộc...\" Cậu nhìn đồng hồ. 12 giờ 07 phút. Bố mẹ Minh đã đi công tác từ chiều, trong nhà chỉ có một mình cậu. Tiếng gõ lại vang lên,…"
+    },
+    {
+      "id": "tieng-viet--giong-nu-hong-kong",
+      "name": "Giọng nữ Hồng Kông",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--giong-nu-hong-kong.mp3",
+      "duration": 30.6,
+      "sizeKb": 240,
+      "script": "\"Anh tưởng chỉ cần có tiền là có thể mua được tất cả sao? Xin lỗi, tôi không phải hạng người đó. Hôm nay anh thắng tôi một ván, nhưng chưa chắc thắng được cả đời. Có những món nợ, sớm muộn gì cũng phải trả. Đến lúc đó, đừng trách tôi không nể tình xưa.\" \"Người ta thường nói, ở giang hồ, thứ đáng sợ nhất không phải là dao kiếm... mà là lòng người. Năm đó em tin anh, dám đánh đổi tất cả. Đến hôm…"
+    },
+    {
+      "id": "tieng-viet--giong-triet-ly",
+      "name": "Giọng Triết Lý",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--giong-triet-ly.mp3",
+      "duration": 42.5,
+      "sizeKb": 333,
+      "script": "Cuộc sống giống như một dòng sông không ngừng chảy. Có những lúc mặt nước phẳng lặng, cũng có những khi sóng lớn nổi lên bất ngờ. Nhiều người dành quá nhiều thời gian để tiếc nuối quá khứ hoặc lo lắng về tương lai mà quên mất giá trị của hiện tại. Thực ra, hạnh phúc không nằm ở việc sở hữu thật nhiều thứ, mà nằm ở khả năng trân trọng những gì đang có. Mỗi thất bại đều mang theo một bài học, mỗi…"
+    },
+    {
+      "id": "tieng-viet--giong-trung-nien",
+      "name": "Giọng Trung niên",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--giong-trung-nien.mp3",
+      "duration": 82.7,
+      "sizeKb": 647,
+      "script": "Câu chuyện về tượng Trần Hưng Đạo ở công trường Mê Linh, bên bờ sông Sài Gòn, là một câu chuyện rất đặc biệt. Bởi trước khi có pho tượng Đức Thánh Trần ngày nay, nơi đây từng mang một dấu ấn lịch sử hoàn toàn khác. Vị trí này không chỉ là một quảng trường ven sông. Nó là nơi ghi lại sự thay đổi của Sài Gòn qua nhiều thời kỳ. Vào cuối thế kỷ mười chín, sau khi Pháp chiếm Sài Gòn, người Pháp bắt…"
+    },
+    {
+      "id": "tieng-viet--google-nu",
+      "name": "Google Nữ",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--google-nu.mp3",
+      "duration": 68.2,
+      "sizeKb": 534,
+      "script": "Mây đen cuồn cuộn phủ kín bầu trời, từng tia sét tím xé toạc tầng không. Trên đỉnh Thiên Vân Sơn, Lâm Phong đứng thẳng giữa lôi kiếp đang giáng xuống. Bộ trường bào đã rách nát, máu thấm đỏ cả vạt áo, nhưng ánh mắt hắn vẫn kiên định như đá. Một tiếng nổ vang trời. Đạo lôi thứ tám giáng xuống, mang theo uy áp khiến cả ngọn núi rung chuyển. Lâm Phong vận chuyển linh lực toàn thân, thanh cổ kiếm…"
+    },
+    {
+      "id": "tieng-viet--hkt",
+      "name": "HKT",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--hkt.mp3",
+      "duration": 48.1,
+      "sizeKb": 376,
+      "script": "Đoạn mã này thực hiện việc kiểm tra và lọc dữ liệu trong danh sách người dùng để tìm ra những cá nhân có độ tuổi từ mười tám trở lên. Đầu tiên, chương trình khởi tạo một danh sách rỗng để lưu trữ kết quả. Sau đó, hệ thống sử dụng một vòng lặp để đi qua từng phần tử trong danh sách dữ liệu đầu vào. Tại mỗi bước lặp, một câu lệnh điều kiện sẽ kiểm tra giá trị của biến biểu thị số tuổi. Nếu điều…"
+    },
+    {
+      "id": "tieng-viet--huyen-trang",
+      "name": "Huyền Trang",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--huyen-trang.mp3",
+      "duration": 56.8,
+      "sizeKb": 444,
+      "script": "Dương Dương đúng là đẹp không góc chết. Không phải vẻ đẹp kiểu ẻo lả, mà là một khí chất sáng sủa, thoáng đãng và rất “mát mắt”. Mỗi khung hình đều khiến người xem cảm thấy dễ chịu.. Sau hai năm im ắng, Dương Dương đã trở nên chững chạc hơn rất nhiều. Nhân vật Hàn Lập lần này được anh thể hiện một cách rất mạch lạc, rõ ràng. Phải nói nhiều lúc ko phân biệt đc là Live action hay hoạt hình á, tại y…"
+    },
+    {
+      "id": "tieng-viet--han-tin",
+      "name": "Hàn Tín",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--han-tin.mp3",
+      "duration": 56.1,
+      "sizeKb": 439,
+      "script": "\"Chư quân theo ta chinh chiến đã nhiều năm, nếm đủ gió sương nơi sa trường. Kẻ địch trước mặt tuy đông, nhưng chỉ là đám ô hợp dựa vào số lượng mà tự đắc. Binh pháp có câu: thắng bại không nằm ở quân nhiều hay ít, mà ở chỗ người cầm quân có biết dùng thế hay không. Ngày mai xuất trận, ta sẽ dẫn quân vượt sông trước bình minh. Khi mặt trời vừa ló dạng, chiến kỳ sẽ tung bay trên đỉnh núi phía đông.…"
+    },
+    {
+      "id": "tieng-viet--lac-phi",
+      "name": "Lạc Phi",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--lac-phi.mp3",
+      "duration": 35.9,
+      "sizeKb": 281,
+      "script": "“Phía sau có xe bám theo!” “Có thể chỉ là xe đi cùng đường thôi.” “Không, chúng đang tăng tốc!” “Minh, nghe rõ trả lời!” “Tôi nghe đây.” “Tình hình thế nào?” “Có ít nhất hai xe đang đuổi theo.” “Không được để chúng chặn đầu. Gói hàng phải tới nơi trước nửa đêm.” “Bọn chúng sắp đâm vào xe rồi!” “Coi chừng bên trái!” “Chết tiệt!” “Chúng đang ép chúng ta!” “Dừng xe lại!” “Anh nghĩ chúng ta nên nghe…"
+    },
+    {
+      "id": "tieng-viet--le-hang",
+      "name": "Lệ Hằng",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--le-hang.mp3",
+      "duration": 71.9,
+      "sizeKb": 562,
+      "script": "Ôn Sương và Phó Tinh Chu theo Tần Liệt đến bệnh viện. Người quay phim nằm trên giường bệnh, sắc mặt trắng bệch, hôn mê bất tỉnh. Ôn Sương nhìn chằm chằm vào người quay phim một lát. [Khó trách lại hôn mê, thì ra là đã đi theo phó đạo diễn Tần vào nơi hoang dã, lúc đi tiểu đã tè vào một ngôi mộ cô đơn mọc đầy cỏ dại.] [Chủ nhân của ngôi mộ cô đơn đó, lúc còn sống là một người tính tình không được…"
+    },
+    {
+      "id": "tieng-viet--mai-phuong-1",
+      "name": "Mai Phương 1",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--mai-phuong-1.mp3",
+      "duration": 10.3,
+      "sizeKb": 81,
+      "script": "Thành phố Hồ Chí Minh là một trong những trung tâm kinh tế lớn của Việt Nam. Mỗi ngày có hàng triệu người tham gia giao thông, làm việc và học tập tại đây. Tôi là MAI PHƯƠNG"
+    },
+    {
+      "id": "tieng-viet--mai-phuong-2",
+      "name": "Mai Phương 2",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--mai-phuong-2.mp3",
+      "duration": 10.3,
+      "sizeKb": 81,
+      "script": "Thành phố Hồ Chí Minh là một trong những trung tâm kinh tế lớn của Việt Nam. Mỗi ngày có hàng triệu người tham gia giao thông, làm việc và học tập tại đây. Tôi là MAI PHƯƠNG1"
+    },
+    {
+      "id": "tieng-viet--mc-lai-van-sam",
+      "name": "MC Lại Văn Sâm",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--mc-lai-van-sam.mp3",
+      "duration": 5.1,
+      "sizeKb": 41,
+      "script": "Chào mừng bạn đến với chường trình: Ai là triệu phú. Tôi là mc LẠI VĂN SÂM"
+    },
+    {
+      "id": "tieng-viet--minh-quan-1",
+      "name": "Minh Quân 1",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--minh-quan-1.mp3",
+      "duration": 29.2,
+      "sizeKb": 229,
+      "script": "Máy in 3d là một phát minh quan trọng giúp biến các mô hình thiết kế trên máy tính thành vật thể thật. Khác với phương pháp gia công truyền thống là cắt gọt vật liệu từ một khối lớn. Máy in 3d hoạt động theo nguyên lý bồi đắp từng lớp vật liệu cho đến khi tạo thành sản phẩm hoàn chỉnh. Quá trình bắt đầu bằng việc thiết kế mô hình 3d trên phần mềm chuyên dụng. Sau đó, mô hình được phần mềm \"cắt…"
+    },
+    {
+      "id": "tieng-viet--minh-quan-2",
+      "name": "Minh Quân 2",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--minh-quan-2.mp3",
+      "duration": 52.5,
+      "sizeKb": 411,
+      "script": "Huyết mạch trường sinh Mời các bạn nghe truyện Đầu Lâu Máu Năm 1945, một tửu quán Nhật Bản ở Nam Kinh. \"Ai? Các ngươi...\" Tên Nhật đang đi tiểu còn chưa kịp kéo quần lên, đã bị ai đó bóp gáy. Hắn không kịp phát ra tiếng động nào, ngất xỉu ngay tại chỗ, rồi bị nhét vào bao tải. Sau đó, một chiếc xe hơi chạy ngang qua cửa tửu quán, nhưng không gây sự chú ý của lính Nhật. \"Nói mau! Đã giấu đồ ở đâu…"
+    },
+    {
+      "id": "tieng-viet--manh-dung",
+      "name": "Mạnh Dũng",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--manh-dung.mp3",
+      "duration": 16.1,
+      "sizeKb": 126,
+      "script": "Bạn đang tìm kiếm giải pháp nhanh chóng, tiện lợi và tiết kiệm thời gian? Hãy thử ngay sản phẩm của chúng tôi! Với chất lượng vượt trội, giá cả hợp lý và dịch vụ hỗ trợ tận tâm, chúng tôi cam kết mang đến cho bạn sự hài lòng trong từng trải nghiệm. Đừng bỏ lỡ cơ hội nhận ưu đãi hấp dẫn hôm nay – số lượng có hạn! Tôi là MẠNH DŨNG, được tạo bởi tool Xuân An."
+    },
+    {
+      "id": "tieng-viet--nam-minh",
+      "name": "Nam Minh",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--nam-minh.mp3",
+      "duration": 61.8,
+      "sizeKb": 484,
+      "script": "Trong một thung lũng nằm giữa dãy Tuyết Sơn, nơi mây trắng quanh năm không tan, có một ngôi miếu cổ bị bỏ hoang từ lâu. Người giang hồ gọi nơi đó là “Miếu Vô Danh”, vì không ai biết nó thờ ai, cũng chẳng ai dám bước vào quá ba bước. Đêm ấy, gió thổi rít qua khe núi như tiếng kiếm ngân. Một người áo đen bước chậm trên con đường đá phủ rêu. Trên lưng hắn là một thanh kiếm không vỏ, lưỡi kiếm mờ ánh…"
+    },
+    {
+      "id": "tieng-viet--nguyet-nga",
+      "name": "Nguyệt Nga",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--nguyet-nga.mp3",
+      "duration": 40.2,
+      "sizeKb": 315,
+      "script": "Ông Ba năm nay đã ngoài bảy mươi tuổi, sống một mình trong căn nhà nhỏ cuối làng sau khi các con lên thành phố lập nghiệp. Mỗi sáng ông đều dậy sớm tưới mấy chậu hoa trước sân, pha ấm trà nóng rồi ngồi nhìn dòng người qua lại. Có người hỏi sao ông không lên ở cùng con cháu cho vui, ông chỉ cười hiền bảo rằng nơi đây có ký ức của cả một đời người, có hàng cây do ông trồng khi còn trẻ và có những…"
+    },
+    {
+      "id": "tieng-viet--ngan-nguyen",
+      "name": "Ngân Nguyễn",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngan-nguyen.mp3",
+      "duration": 106.3,
+      "sizeKb": 831,
+      "script": "Có những đêm dài, khi thế giới xung quanh đã hoàn toàn chìm vào im lặng, tôi mới thực sự được đối diện với chính mình. Đó là lúc những bộn bề, lo toan của ban ngày tạm thời lắng xuống, nhường chỗ cho một khoảng trống mênh mông trong tâm hồn. Có những góc khuất, những tâm sự thầm kín mà tôi chẳng thể gọi tên, cũng chẳng biết phải tỏ bày cùng ai. Không phải vì không có người lắng nghe, mà bởi vì có…"
+    },
+    {
+      "id": "tieng-viet--ngo-man-dat",
+      "name": "Ngô Mẫn Đạt",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngo-man-dat.mp3",
+      "duration": 27.8,
+      "sizeKb": 218,
+      "script": "Vợ tôi nghe lời ông mặc phụng xịp bốn ngày, gì mà mặc ngày thứ nhất, xong ngày thứ 2 đảo chiều, ngày thứ 3 lộn ra, ngày thứ tư lại đảo chiều. Tôi đứng cách xa 10m vẫn nghe toàn mồn lùi. Ấy vậy mà con vợ còn cãi, mặc vậy nó chỉ bị hôi thôi chứ không bị chua. Nay tôi đuổi về ngoại rồi Đã thế ông còn xúi vợ tôi mua hẳn ba màu, làm như chuẩn bị mở showroom tới nơi. Một màu là Thâm Xì, dân gian thường…"
+    },
+    {
+      "id": "tieng-viet--ngoc-huyen-1",
+      "name": "Ngọc Huyền 1",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngoc-huyen-1.mp3",
+      "duration": 33.5,
+      "sizeKb": 263,
+      "script": "Cùng lúc đó, Trương Vũ đang giao tiếp với Luyện Hỏa Chân Nhân bỗng nhiên sững người tại chỗ trong mắt mọi người. Lý Tiêu nói: “Đại sư huynh, đây là.” Doanh Tâm ở bên cạnh nói: “Chắc là tổng điểm thi đấu đã được công bố, nên thứ hạng mới tăng vọt như vậy, giờ có lẽ đang nói chuyện với lãnh đạo khoa.” Công Thâu Tẫn cảm thán. “Chậc, tám chín phần mười là liên quan đến khoa Tài chính.” “Vòi bạch tuộc…"
+    },
+    {
+      "id": "tieng-viet--ngoc-huyen-2",
+      "name": "Ngọc Huyền 2",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngoc-huyen-2.mp3",
+      "duration": 17.7,
+      "sizeKb": 139,
+      "script": "Thiết Trụ ngồi ở bên con đường nhỏ trong thôn, vẻ mặt ngẩn ngơ nhìn bầu trời xanh thẳm, Thiết Trụ vốn không phải là tên thật của hắn, mà là từ bé bởi vì thân thể gầy yếu, phụ thân sợ nuôi không được, vì thế dựa theo tập tục mà gọi tên mụ. Đây là giọng của tôi, NGỌC HUYỀN PROSODY, nghe rất giống giọng của Ngọc Huyền V2 của Vbee phải không nào."
+    },
+    {
+      "id": "tieng-viet--ngoc-huyen-3",
+      "name": "Ngọc Huyền 3",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngoc-huyen-3.mp3",
+      "duration": 111.0,
+      "sizeKb": 868,
+      "script": "Tiếp đó, Trương Vũ lại nhìn về phía nhóm đồng hương Tùng Dương, quả nhiên trong nhóm đang liên tục làm mới cũng đang nói về tin tức của mình. Mặc Thiên Dật: Giám đốc Trương đã chuyển ngành thành công sang khoa Luyện Khí rồi. Mặc Thiên Dật: Đây thật sự là học viên Vạn Pháp Luyện Khí đầu tiên của thành phố Tùng Dương chúng ta, có thể nói là tiền vô cổ nhân, hậu vô lai giả. Lam Lĩnh: Anh Mặc ơi, bên…"
+    },
+    {
+      "id": "tieng-viet--ngoc-huyen-4",
+      "name": "Ngọc Huyền 4",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngoc-huyen-4.mp3",
+      "duration": 63.9,
+      "sizeKb": 500,
+      "script": "Trời vừa tạnh mưa, những giọt nước còn đọng trên tán cây khẽ rơi xuống mặt hồ, tạo thành những vòng sóng nhỏ lan xa. Lâm An đứng dưới mái hiên thư viện, ôm chặt chồng sách trước ngực. Cô nhìn màn mưa mỏng còn sót lại ngoài sân trường rồi khẽ thở dài. Hôm nay cô lại quên mang ô. “Đi chung không?” Một giọng nói quen thuộc vang lên bên cạnh. Cô quay đầu lại, bắt gặp ánh mắt của Trần Dương. Trong tay…"
+    },
+    {
+      "id": "tieng-viet--ngoc-ngan",
+      "name": "Ngọc Ngan",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--ngoc-ngan.mp3",
+      "duration": 4.7,
+      "sizeKb": 37,
+      "script": "Chào mừng các bạn đến với chương trình ba ri bay nai tối nay, tôi là NGỌC NGẠN"
+    },
+    {
+      "id": "tieng-viet--phap-van",
+      "name": "Pháp Vân",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--phap-van.mp3",
+      "duration": 81.3,
+      "sizeKb": 636,
+      "script": "Đức Phật dạy rằng người biết yêu thương và tôn trọng người khác sẽ được mọi người quý mến. Người ấy không dùng lời nói thô ác, không khởi tâm ganh ghét, không lấy oán báo oán. Khi gặp điều trái ý, họ biết nhẫn nhịn và suy xét, khi gặp người đau khổ, họ biết cảm thông và giúp đỡ. Người có lòng từ bi luôn nói lời chân thật, lời hòa nhã và lời mang lại lợi ích. Họ không tìm cách hơn thua trong mọi…"
+    },
+    {
+      "id": "tieng-viet--phong-vien-nam",
+      "name": "Phóng viên Nam",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--phong-vien-nam.mp3",
+      "duration": 48.3,
+      "sizeKb": 378,
+      "script": "Thưa quý vị và các bạn, tiếp tục chương trình là những thông tin đáng chú ý trong nước. Theo ghi nhận từ các cơ quan chức năng, hoạt động sản xuất và kinh doanh tại nhiều địa phương đang có những tín hiệu tích cực trong những tháng gần đây. Nhiều doanh nghiệp đã tăng cường tuyển dụng lao động nhằm đáp ứng nhu cầu đơn hàng phục hồi từ các thị trường xuất khẩu lớn. Bên cạnh đó, các dự án hạ tầng…"
+    },
+    {
+      "id": "tieng-viet--review-truyen",
+      "name": "Review Truyện",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--review-truyen.mp3",
+      "duration": 81.9,
+      "sizeKb": 641,
+      "script": "Review sơ qua về Tiên Nghịch cho những ai chưa đọc, và tìm kiếm một thứ gì đó hấp dẫn để giết thời gian lúc rảnh rỗi: Phải nói ai mà từng tiếp xúc đến thế giới tiên hiệp hầu như từng đọc hay ít nhất được giới thiệu nghe qua về Tiên nghịch, đây là bộ truyện đầu tay và nổi tiếng nhất của tác giả Nhĩ Căn. Nhĩ Căn có văn phong cực kỳ ấn tượng, xuất sắc tuy màu sắc có phần u tối, nhưng luôn hướng tới…"
+    },
+    {
+      "id": "tieng-viet--son-tran",
+      "name": "Sơn Trần",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--son-tran.mp3",
+      "duration": 41.2,
+      "sizeKb": 323,
+      "script": "Chiều ngày 19 tháng 7, tại Hà Nội, Bộ Công Thương phối hợp với Tập đoàn Samsung Việt Nam tổ chức hội thảo về chuyển đổi số trong ngành sản xuất. Tham dự sự kiện có ông Nguyễn Hồng Diên, Bộ trưởng Bộ Công Thương, bà Choi Joo Ho, Tổng Giám đốc Samsung Việt Nam, cùng đại diện của Google, Microsoft và Amazon Web Services. Các chuyên gia đã thảo luận về việc ứng dụng trí tuệ nhân tạo, điện toán đám…"
+    },
+    {
+      "id": "tieng-viet--theanh28-trending",
+      "name": "THEANH28 TRENDING",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--theanh28-trending.mp3",
+      "duration": 10.9,
+      "sizeKb": 86,
+      "script": "Thấy cả nhà đang ăn cơm ngon, bố tế nhị chạy vội ra cửa thả một quả bom, ai ngờ âm thanh chấn động đến mức cả nhà được phen cười nghiêng ngả. THEANH28 TRENDING"
+    },
+    {
+      "id": "tieng-viet--thien-tam",
+      "name": "Thiện Tâm",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--thien-tam.mp3",
+      "duration": 43.4,
+      "sizeKb": 340,
+      "script": "Vào một buổi sáng yên tĩnh nơi ngôi chùa nhỏ giữa vùng quê, tiếng chuông ngân vang hòa cùng làn gió nhẹ khiến không gian trở nên thanh bình. Một vị sư già đang quét lá trong sân chùa, từng động tác chậm rãi và cẩn thận. Có người hỏi vì sao thầy ngày nào cũng làm công việc đơn giản ấy. Thầy mỉm cười đáp rằng quét lá không chỉ để làm sạch sân chùa mà còn là cách làm sạch tâm mình. Mỗi chiếc lá rơi…"
+    },
+    {
+      "id": "tieng-viet--thai-giam-cong-cong",
+      "name": "Thái giám Công Công",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--thai-giam-cong-cong.mp3",
+      "duration": 31.2,
+      "sizeKb": 245,
+      "script": "Vợ tôi nghe lời ông mặc phụng xịp bốn ngày, nay tôi đuổi về ngoại rồi, gì mà phụng xịp nghe toàn mồn lùi. Đã thế ông còn xúi vợ tôi mua hẳn ba màu, nghe mà tôi tưởng vợ tôi chuẩn bị mở showroom. Một màu là Thâm Xì, dân gian thường gọi là màu đen. Một màu là Huyết Xì, người bình thường gọi là màu đỏ. Còn một màu nữa là Kim Xì, nói cho sang mồm thì gọi là màu vàng. Giọng THÁI GIÁM CÔNG CÔNG, được…"
+    },
+    {
+      "id": "tieng-viet--thao-chi",
+      "name": "Thảo Chi",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--thao-chi.mp3",
+      "duration": 55.7,
+      "sizeKb": 436,
+      "script": "Trong ba ngày tiếp theo, Bạch Vụ một mực nghỉ ngơi tĩnh dưỡng. Quân đoàn điều tra rất nhanh liền tổ chức đại hội khen thưởng, Bạch Vụ, Lâm Vô Nhu, Diệp Vị Minh, đều xem như trở thành anh hùng của quân đoàn điều tra. Quân đoàn bảo vệ cùng với quân đoàn điều tra ám đấu đã lâu, đa số thời điểm đều là quân đoàn bảo vệ chiếm thượng phong, lần này xem như hung hăng quét sạch uy phong của quân đoàn bảo…"
+    },
+    {
+      "id": "tieng-viet--thao-trinh",
+      "name": "Thảo Trinh",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--thao-trinh.mp3",
+      "duration": 70.3,
+      "sizeKb": 550,
+      "script": "Ôn Sương và Phó Tinh Chu theo Tần Liệt đến bệnh viện. Người quay phim nằm trên giường bệnh, sắc mặt trắng bệch, hôn mê bất tỉnh. Ôn Sương nhìn chằm chằm vào người quay phim một lát. [Khó trách lại hôn mê, thì ra là đã đi theo phó đạo diễn Tần vào nơi hoang dã, lúc đi tiểu đã tè vào một ngôi mộ cô đơn mọc đầy cỏ dại.] [Chủ nhân của ngôi mộ cô đơn đó, lúc còn sống là một người tính tình không được…"
+    },
+    {
+      "id": "tieng-viet--tao-thao",
+      "name": "Tào Tháo",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--tao-thao.mp3",
+      "duration": 15.6,
+      "sizeKb": 122,
+      "script": "\"Ta vốn không muốn giết người vô tội. Nhưng nếu vì lòng mềm yếu mà để người khác hại mình thì hậu quả sẽ không thể cứu vãn. Làm đại sự không thể chỉ dựa vào lòng nhân từ. Thà ta phụ người trong thiên hạ, chứ quyết không để người trong thiên hạ phụ ta.\" Ta là TÀO THÁO"
+    },
+    {
+      "id": "tieng-viet--tung-dang",
+      "name": "Tùng Đặng",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--tung-dang.mp3",
+      "duration": 39.5,
+      "sizeKb": 309,
+      "script": "Có những điều trong cuộc sống chỉ khi đi qua người ta mới thật sự hiểu được giá trị của chúng. Tuổi trẻ thường nghĩ rằng thời gian còn rất dài, nên dễ trì hoãn những ước mơ và xem nhẹ những người luôn ở bên mình. Nhưng năm tháng trôi qua không chờ đợi ai. Những cơ hội đã bỏ lỡ có thể không quay lại, và những người từng thân thuộc cũng có thể dần xa cách. Vì vậy, điều quan trọng không phải là sống…"
+    },
+    {
+      "id": "tieng-viet--tuong-vy",
+      "name": "Tường Vy",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--tuong-vy.mp3",
+      "duration": 39.2,
+      "sizeKb": 307,
+      "script": "Ngày xửa ngày xưa, trong một khu rừng xanh có một chú thỏ trắng sống cùng mẹ. Thỏ con rất tò mò và thường chạy đi chơi xa dù mẹ luôn dặn phải cẩn thận. Một hôm, thỏ gặp một con sói đang bị mắc chân trong bụi gai. Thấy sói đau đớn, thỏ con động lòng và giúp gỡ chân cho nó. Sói cảm ơn rồi bỏ đi. Vài ngày sau, một cơn bão lớn kéo đến. Thỏ con bị lạc trong rừng và không tìm được đường về nhà. Đúng…"
+    },
+    {
+      "id": "tieng-viet--van-phi-duong",
+      "name": "Vân Phi Dương",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--van-phi-duong.mp3",
+      "duration": 14.2,
+      "sizeKb": 112,
+      "script": "VÂN PHI DƯƠNG: \"Ta đến đây không phải để chứng minh mình mạnh hơn ai. Ta đến chỉ để hỏi một câu. Mười lăm mạng người của Vân gia năm đó... rốt cuộc vì sao phải chết? Nếu hôm nay ngươi chịu nói sự thật, ta có thể để Hắc Phong Cốc còn một con đường sống.\""
+    },
+    {
+      "id": "tieng-viet--dinh-quan",
+      "name": "Đình Quân",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--dinh-quan.mp3",
+      "duration": 27.6,
+      "sizeKb": 216,
+      "script": "Xã hội hiện đại đang chịu ảnh hưởng mạnh mẽ từ sự phát triển của công nghệ và truyền thông số. Những tiến bộ này giúp con người tiếp cận thông tin, giáo dục và cơ hội kinh tế dễ dàng hơn, nhưng đồng thời cũng đặt ra các thách thức như tin giả, vấn đề quyền riêng tư và sự suy giảm tương tác trực tiếp giữa con người. Để tận dụng lợi ích của công nghệ một cách hiệu quả, cần nâng cao nhận thức số,…"
+    },
+    {
+      "id": "tieng-y--if-sara",
+      "name": "if_sara",
+      "language": "Tiếng Ý",
+      "audio": "audio/tieng-y--if-sara.mp3",
+      "duration": 5.1,
+      "sizeKb": 41,
+      "script": "Ciao e benvenuto. Ascolta la nostra voce sintetica dal suono naturale e piacevole."
+    },
+    {
+      "id": "tieng-y--im-nicola",
+      "name": "im_nicola",
+      "language": "Tiếng Ý",
+      "audio": "audio/tieng-y--im-nicola.mp3",
+      "duration": 5.8,
+      "sizeKb": 46,
+      "script": "Ciao e benvenuto. Ascolta la nostra voce sintetica dal suono naturale e piacevole."
+    },
+    {
+      "id": "tieng-an-do--hf-alpha",
+      "name": "hf_alpha",
+      "language": "Tiếng Ấn Độ",
+      "audio": "audio/tieng-an-do--hf-alpha.mp3",
+      "duration": 5.6,
+      "sizeKb": 44,
+      "script": "नमस्ते और स्वागत है। हमारी स्वाभाविक और स्पष्ट आवाज़ का अनुभव करें।"
+    },
+    {
+      "id": "tieng-an-do--hf-beta",
+      "name": "hf_beta",
+      "language": "Tiếng Ấn Độ",
+      "audio": "audio/tieng-an-do--hf-beta.mp3",
+      "duration": 4.7,
+      "sizeKb": 38,
+      "script": "नमस्ते और स्वागत है। हमारी स्वाभाविक और स्पष्ट आवाज़ का अनुभव करें।"
+    },
+    {
+      "id": "tieng-an-do--hm-omega",
+      "name": "hm_omega",
+      "language": "Tiếng Ấn Độ",
+      "audio": "audio/tieng-an-do--hm-omega.mp3",
+      "duration": 5.6,
+      "sizeKb": 45,
+      "script": "नमस्ते और स्वागत है। हमारी स्वाभाविक और स्पष्ट आवाज़ का अनुभव करें।"
+    },
+    {
+      "id": "tieng-an-do--hm-psi",
+      "name": "hm_psi",
+      "language": "Tiếng Ấn Độ",
+      "audio": "audio/tieng-an-do--hm-psi.mp3",
+      "duration": 5.5,
+      "sizeKb": 44,
+      "script": "नमस्ते और स्वागत है। हमारी स्वाभाविक और स्पष्ट आवाज़ का अनुभव करें।"
+    }
+  ]
+}
