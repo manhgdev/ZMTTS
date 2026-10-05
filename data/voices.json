@@ -2,7 +2,7 @@
   "voices": [
     {
       "id": "tieng-anh--af-alloy",
-      "name": "af_alloy",
+      "name": "Alloy",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-alloy.mp3",
       "duration": 7.1,
@@ -11,7 +11,7 @@
     },
     {
       "id": "tieng-anh--af-aoede",
-      "name": "af_aoede",
+      "name": "Aoede",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-aoede.mp3",
       "duration": 6.9,
@@ -20,7 +20,7 @@
     },
     {
       "id": "tieng-anh--af-bella",
-      "name": "af_bella",
+      "name": "Bella",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-bella.mp3",
       "duration": 7.5,
@@ -29,7 +29,7 @@
     },
     {
       "id": "tieng-anh--af-heart",
-      "name": "af_heart",
+      "name": "Heart",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-heart.mp3",
       "duration": 7.0,
@@ -38,7 +38,7 @@
     },
     {
       "id": "tieng-anh--af-jessica",
-      "name": "af_jessica",
+      "name": "Jessica",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-jessica.mp3",
       "duration": 6.4,
@@ -47,7 +47,7 @@
     },
     {
       "id": "tieng-anh--af-kore",
-      "name": "af_kore",
+      "name": "Kore",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-kore.mp3",
       "duration": 7.6,
@@ -56,7 +56,7 @@
     },
     {
       "id": "tieng-anh--af-nicole",
-      "name": "af_nicole",
+      "name": "Nicole",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-nicole.mp3",
       "duration": 10.9,
@@ -65,7 +65,7 @@
     },
     {
       "id": "tieng-anh--af-nova",
-      "name": "af_nova",
+      "name": "Nova",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-nova.mp3",
       "duration": 6.8,
@@ -74,7 +74,7 @@
     },
     {
       "id": "tieng-anh--af-river",
-      "name": "af_river",
+      "name": "River",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-river.mp3",
       "duration": 6.2,
@@ -83,7 +83,7 @@
     },
     {
       "id": "tieng-anh--af-sarah",
-      "name": "af_sarah",
+      "name": "Sarah",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-sarah.mp3",
       "duration": 6.8,
@@ -92,7 +92,7 @@
     },
     {
       "id": "tieng-anh--af-sky",
-      "name": "af_sky",
+      "name": "Sky",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--af-sky.mp3",
       "duration": 6.9,
@@ -101,7 +101,7 @@
     },
     {
       "id": "tieng-anh--am-adam",
-      "name": "am_adam",
+      "name": "Adam",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-adam.mp3",
       "duration": 6.8,
@@ -110,7 +110,7 @@
     },
     {
       "id": "tieng-anh--am-echo",
-      "name": "am_echo",
+      "name": "Echo",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-echo.mp3",
       "duration": 6.7,
@@ -119,7 +119,7 @@
     },
     {
       "id": "tieng-anh--am-eric",
-      "name": "am_eric",
+      "name": "Eric",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-eric.mp3",
       "duration": 6.1,
@@ -128,7 +128,7 @@
     },
     {
       "id": "tieng-anh--am-fenrir",
-      "name": "am_fenrir",
+      "name": "Fenrir",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-fenrir.mp3",
       "duration": 7.1,
@@ -137,7 +137,7 @@
     },
     {
       "id": "tieng-anh--am-liam",
-      "name": "am_liam",
+      "name": "Liam",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-liam.mp3",
       "duration": 6.3,
@@ -146,7 +146,7 @@
     },
     {
       "id": "tieng-anh--am-michael",
-      "name": "am_michael",
+      "name": "Michael",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-michael.mp3",
       "duration": 7.8,
@@ -155,7 +155,7 @@
     },
     {
       "id": "tieng-anh--am-onyx",
-      "name": "am_onyx",
+      "name": "Onyx",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-onyx.mp3",
       "duration": 6.9,
@@ -164,7 +164,7 @@
     },
     {
       "id": "tieng-anh--am-puck",
-      "name": "am_puck",
+      "name": "Puck",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-puck.mp3",
       "duration": 7.1,
@@ -173,7 +173,7 @@
     },
     {
       "id": "tieng-anh--am-santa",
-      "name": "am_santa",
+      "name": "Santa",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--am-santa.mp3",
       "duration": 7.8,
@@ -191,7 +191,7 @@
     },
     {
       "id": "tieng-anh--bf-alice",
-      "name": "bf_alice",
+      "name": "Alice",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bf-alice.mp3",
       "duration": 7.1,
@@ -200,7 +200,7 @@
     },
     {
       "id": "tieng-anh--bf-emma",
-      "name": "bf_emma",
+      "name": "Emma",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bf-emma.mp3",
       "duration": 6.6,
@@ -209,7 +209,7 @@
     },
     {
       "id": "tieng-anh--bf-isabella",
-      "name": "bf_isabella",
+      "name": "Isabella",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bf-isabella.mp3",
       "duration": 6.7,
@@ -218,7 +218,7 @@
     },
     {
       "id": "tieng-anh--bf-lily",
-      "name": "bf_lily",
+      "name": "Lily",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bf-lily.mp3",
       "duration": 6.8,
@@ -227,7 +227,7 @@
     },
     {
       "id": "tieng-anh--bm-daniel",
-      "name": "bm_daniel",
+      "name": "Daniel",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bm-daniel.mp3",
       "duration": 6.6,
@@ -236,7 +236,7 @@
     },
     {
       "id": "tieng-anh--bm-fable",
-      "name": "bm_fable",
+      "name": "Fable",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bm-fable.mp3",
       "duration": 7.1,
@@ -245,7 +245,7 @@
     },
     {
       "id": "tieng-anh--bm-george",
-      "name": "bm_george",
+      "name": "George",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bm-george.mp3",
       "duration": 7.7,
@@ -254,7 +254,7 @@
     },
     {
       "id": "tieng-anh--bm-lewis",
-      "name": "bm_lewis",
+      "name": "Lewis",
       "language": "Tiếng Anh",
       "audio": "audio/tieng-anh--bm-lewis.mp3",
       "duration": 7.5,
@@ -416,7 +416,7 @@
     },
     {
       "id": "tieng-bo-dao-nha--pf-dora",
-      "name": "pf_dora",
+      "name": "Dora",
       "language": "Tiếng Bồ Đào Nha",
       "audio": "audio/tieng-bo-dao-nha--pf-dora.mp3",
       "duration": 5.1,
@@ -425,7 +425,7 @@
     },
     {
       "id": "tieng-bo-dao-nha--pm-alex",
-      "name": "pm_alex",
+      "name": "Alex",
       "language": "Tiếng Bồ Đào Nha",
       "audio": "audio/tieng-bo-dao-nha--pm-alex.mp3",
       "duration": 5.1,
@@ -434,7 +434,7 @@
     },
     {
       "id": "tieng-bo-dao-nha--pm-santa",
-      "name": "pm_santa",
+      "name": "Santa",
       "language": "Tiếng Bồ Đào Nha",
       "audio": "audio/tieng-bo-dao-nha--pm-santa.mp3",
       "duration": 5.3,
@@ -443,7 +443,7 @@
     },
     {
       "id": "tieng-nhat--jf-alpha",
-      "name": "jf_alpha",
+      "name": "Alpha",
       "language": "Tiếng Nhật",
       "audio": "audio/tieng-nhat--jf-alpha.mp3",
       "duration": 8.4,
@@ -452,7 +452,7 @@
     },
     {
       "id": "tieng-nhat--jf-gongitsune",
-      "name": "jf_gongitsune",
+      "name": "Gongitsune",
       "language": "Tiếng Nhật",
       "audio": "audio/tieng-nhat--jf-gongitsune.mp3",
       "duration": 10.0,
@@ -461,7 +461,7 @@
     },
     {
       "id": "tieng-nhat--jf-nezumi",
-      "name": "jf_nezumi",
+      "name": "Nezumi",
       "language": "Tiếng Nhật",
       "audio": "audio/tieng-nhat--jf-nezumi.mp3",
       "duration": 10.0,
@@ -470,7 +470,7 @@
     },
     {
       "id": "tieng-nhat--jf-tebukuro",
-      "name": "jf_tebukuro",
+      "name": "Tebukuro",
       "language": "Tiếng Nhật",
       "audio": "audio/tieng-nhat--jf-tebukuro.mp3",
       "duration": 9.6,
@@ -479,7 +479,7 @@
     },
     {
       "id": "tieng-nhat--jm-kumo",
-      "name": "jm_kumo",
+      "name": "Kumo",
       "language": "Tiếng Nhật",
       "audio": "audio/tieng-nhat--jm-kumo.mp3",
       "duration": 8.8,
@@ -488,7 +488,7 @@
     },
     {
       "id": "tieng-phap--ff-siwis",
-      "name": "ff_siwis",
+      "name": "SIWIS",
       "language": "Tiếng Pháp",
       "audio": "audio/tieng-phap--ff-siwis.mp3",
       "duration": 5.3,
@@ -992,7 +992,7 @@
     },
     {
       "id": "tieng-trung--zf-xiaobei",
-      "name": "zf_xiaobei",
+      "name": "Xiaobei",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zf-xiaobei.mp3",
       "duration": 8.6,
@@ -1001,7 +1001,7 @@
     },
     {
       "id": "tieng-trung--zf-xiaoni",
-      "name": "zf_xiaoni",
+      "name": "Xiaoni",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zf-xiaoni.mp3",
       "duration": 7.5,
@@ -1010,7 +1010,7 @@
     },
     {
       "id": "tieng-trung--zf-xiaoxiao",
-      "name": "zf_xiaoxiao",
+      "name": "Xiaoxiao",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zf-xiaoxiao.mp3",
       "duration": 7.2,
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "tieng-trung--zf-xiaoyi",
-      "name": "zf_xiaoyi",
+      "name": "Xiaoyi",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zf-xiaoyi.mp3",
       "duration": 7.2,
@@ -1433,7 +1433,7 @@
     },
     {
       "id": "tieng-trung--zm-yunjian",
-      "name": "zm_yunjian",
+      "name": "Yunjian",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zm-yunjian.mp3",
       "duration": 7.2,
@@ -1442,7 +1442,7 @@
     },
     {
       "id": "tieng-trung--zm-yunxi",
-      "name": "zm_yunxi",
+      "name": "Yunxi",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zm-yunxi.mp3",
       "duration": 7.0,
@@ -1451,7 +1451,7 @@
     },
     {
       "id": "tieng-trung--zm-yunxia",
-      "name": "zm_yunxia",
+      "name": "Yunxia",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zm-yunxia.mp3",
       "duration": 7.7,
@@ -1460,7 +1460,7 @@
     },
     {
       "id": "tieng-trung--zm-yunyang",
-      "name": "zm_yunyang",
+      "name": "Yunyang",
       "language": "Tiếng Trung",
       "audio": "audio/tieng-trung--zm-yunyang.mp3",
       "duration": 6.6,
@@ -1469,7 +1469,7 @@
     },
     {
       "id": "tieng-tay-ban-nha--ef-dora",
-      "name": "ef_dora",
+      "name": "Dora",
       "language": "Tiếng Tây Ban Nha",
       "audio": "audio/tieng-tay-ban-nha--ef-dora.mp3",
       "duration": 5.0,
@@ -1478,7 +1478,7 @@
     },
     {
       "id": "tieng-tay-ban-nha--em-alex",
-      "name": "em_alex",
+      "name": "Alex",
       "language": "Tiếng Tây Ban Nha",
       "audio": "audio/tieng-tay-ban-nha--em-alex.mp3",
       "duration": 5.1,
@@ -1487,7 +1487,7 @@
     },
     {
       "id": "tieng-tay-ban-nha--em-santa",
-      "name": "em_santa",
+      "name": "Santa",
       "language": "Tiếng Tây Ban Nha",
       "audio": "audio/tieng-tay-ban-nha--em-santa.mp3",
       "duration": 5.2,
@@ -1973,7 +1973,7 @@
     },
     {
       "id": "tieng-y--if-sara",
-      "name": "if_sara",
+      "name": "Sara",
       "language": "Tiếng Ý",
       "audio": "audio/tieng-y--if-sara.mp3",
       "duration": 5.1,
@@ -1982,7 +1982,7 @@
     },
     {
       "id": "tieng-y--im-nicola",
-      "name": "im_nicola",
+      "name": "Nicola",
       "language": "Tiếng Ý",
       "audio": "audio/tieng-y--im-nicola.mp3",
       "duration": 5.8,
@@ -1991,7 +1991,7 @@
     },
     {
       "id": "tieng-an-do--hf-alpha",
-      "name": "hf_alpha",
+      "name": "Alpha",
       "language": "Tiếng Ấn Độ",
       "audio": "audio/tieng-an-do--hf-alpha.mp3",
       "duration": 5.6,
@@ -2000,7 +2000,7 @@
     },
     {
       "id": "tieng-an-do--hf-beta",
-      "name": "hf_beta",
+      "name": "Beta",
       "language": "Tiếng Ấn Độ",
       "audio": "audio/tieng-an-do--hf-beta.mp3",
       "duration": 4.7,
@@ -2009,7 +2009,7 @@
     },
     {
       "id": "tieng-an-do--hm-omega",
-      "name": "hm_omega",
+      "name": "Omega",
       "language": "Tiếng Ấn Độ",
       "audio": "audio/tieng-an-do--hm-omega.mp3",
       "duration": 5.6,
@@ -2018,7 +2018,7 @@
     },
     {
       "id": "tieng-an-do--hm-psi",
-      "name": "hm_psi",
+      "name": "Psi",
       "language": "Tiếng Ấn Độ",
       "audio": "audio/tieng-an-do--hm-psi.mp3",
       "duration": 5.5,
