@@ -16313,6 +16313,186 @@
       "script": "तालाब भी सूख गया और तू भी शहर में जा बसा। चल, आज वहीं चलते हैं; पुरानी बातें याद करेंगे.",
       "source": "saydi",
       "saydiId": "hi-vivek-real-and-natural"
+    },
+    {
+      "id": "tieng-viet--zmai-ngoc-huyen",
+      "name": "Ngọc Huyền (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-ngoc-huyen.mp3",
+      "duration": 6.2,
+      "sizeKb": 49,
+      "script": "Tài xế cần kiểm tra yếu tố an toàn của phương tiện trước khi xuất phát, hạn chế xảy ra sự cố gây ách tắc giao thông.",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-adam",
+      "name": "Adam (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-adam.mp3",
+      "duration": 4.5,
+      "sizeKb": 36,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-manh-dung",
+      "name": "Mạnh Dũng",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-manh-dung.mp3",
+      "duration": 5.4,
+      "sizeKb": 43,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-manh-dung-2-0-beta",
+      "name": "Mạnh Dũng 2.0 (Beta)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-manh-dung-2-0-beta.mp3",
+      "duration": 27.3,
+      "sizeKb": 214,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-ngoc-huyen-2-0",
+      "name": "Ngọc Huyền 2.0",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-ngoc-huyen-2-0.mp3",
+      "duration": 6.9,
+      "sizeKb": 54,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-ngoc-huyen-24k",
+      "name": "Ngọc Huyền 24k",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-ngoc-huyen-24k.mp3",
+      "duration": 13.2,
+      "sizeKb": 104,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-ngoc-huyen-vbbe-2",
+      "name": "Ngọc Huyền Vbbe 2",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-ngoc-huyen-vbbe-2.mp3",
+      "duration": 27.7,
+      "sizeKb": 217,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-ngoc-ngan",
+      "name": "Ngọc Ngạn - Truyện Ma",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-ngoc-ngan.mp3",
+      "duration": 6.5,
+      "sizeKb": 51,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-adam-thao-mai-viet-nam",
+      "name": "Adam thảo mai (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-adam-thao-mai-viet-nam.mp3",
+      "duration": 14.5,
+      "sizeKb": 114,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-nu-long-tieng-phim-viet-nam",
+      "name": "Nữ lồng tiếng phim (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-nu-long-tieng-phim-viet-nam.mp3",
+      "duration": 9.9,
+      "sizeKb": 78,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-thu-ha-viet-nam",
+      "name": "Thu Hà (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-thu-ha-viet-nam.mp3",
+      "duration": 9.7,
+      "sizeKb": 76,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-phat-phap-viet-nam",
+      "name": "Phật Pháp (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-phat-phap-viet-nam.mp3",
+      "duration": 9.8,
+      "sizeKb": 77,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-thanh-tung-viet-nam",
+      "name": "Thanh Tùng (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-thanh-tung-viet-nam.mp3",
+      "duration": 5.9,
+      "sizeKb": 47,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-nam-ke-chuyen-viet-nam",
+      "name": "Nam Kể Chuyện (Việt Nam)",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-nam-ke-chuyen-viet-nam.mp3",
+      "duration": 9.0,
+      "sizeKb": 71,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-anh--zmai-jett-gritty-and-spunky",
+      "name": "Jett - Gritty and Spunky",
+      "language": "Tiếng Anh",
+      "audio": "audio/tieng-anh--zmai-jett-gritty-and-spunky.mp3",
+      "duration": 30.1,
+      "sizeKb": 236,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-nu-rv-vip",
+      "name": "Nữ RV VIP",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-nu-rv-vip.mp3",
+      "duration": 15.0,
+      "sizeKb": 118,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-quoc-bao-triet-ly",
+      "name": "Quốc Bảo Triết Lý",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-quoc-bao-triet-ly.mp3",
+      "duration": 11.5,
+      "sizeKb": 90,
+      "script": "",
+      "source": "zmai"
+    },
+    {
+      "id": "tieng-viet--zmai-tao-thao",
+      "name": "Tào Tháo",
+      "language": "Tiếng Việt",
+      "audio": "audio/tieng-viet--zmai-tao-thao.mp3",
+      "duration": 9.3,
+      "sizeKb": 73,
+      "script": "",
+      "source": "zmai"
     }
   ]
 }

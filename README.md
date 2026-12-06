@@ -1,7 +1,7 @@
 # ZMTTS — Bộ tổng hợp giọng nói AI đa ngôn ngữ (CPU & GPU)
 
 Engine text-to-speech **đa ngôn ngữ (30 ngôn ngữ)** hoạt động **hoàn toàn offline**, chạy mượt trên **cả CPU lẫn GPU**,
-đi kèm **1.524 giọng đọc sẵn sàng** (121 Tiếng Việt, 318 Tiếng Anh, 148 Tiếng Trung và 27 ngôn ngữ khác). Biến file văn bản, phụ đề, hay bất kỳ đoạn text nào
+đi kèm **1.542 giọng đọc sẵn sàng** (138 Tiếng Việt, 319 Tiếng Anh, 148 Tiếng Trung và 27 ngôn ngữ khác). Biến file văn bản, phụ đề, hay bất kỳ đoạn text nào
 thành audio chất lượng phát hành — trên chính máy của bạn, không giới hạn ký tự, không phí theo lượt.
 
 ### 🎧 Nghe thử toàn bộ kho giọng: **https://manhgdev.github.io/ZMTTS/**
@@ -18,7 +18,7 @@ API để nối vào script hay công cụ khác.
 
 | | |
 |---|---|
-| 🎭 **1.524 giọng đọc · 30 ngôn ngữ** | Nam, nữ, MC, bình luận viên, kể chuyện, nhân vật — không phải đi thu âm hay train |
+| 🎭 **1.542 giọng đọc · 30 ngôn ngữ** | Nam, nữ, MC, bình luận viên, kể chuyện, nhân vật — không phải đi thu âm hay train |
 | ⚡ **Chạy tốt trên cả CPU & GPU** | CPU thường đã đạt nhanh gấp 16× thời gian thực; có GPU (CUDA/DirectML/CoreML) càng tăng tốc mạnh hơn |
 | 🔒 **100% offline** | Text không rời khỏi máy. Đọc hợp đồng, bệnh án, tài liệu nội bộ mà không lo rò rỉ |
 | 💸 **Chi phí biên bằng 0** | Đọc cuốn sách 500.000 ký tự cũng miễn phí. Dịch vụ cloud tính tiền từng ký tự |
@@ -185,7 +185,7 @@ module **Giọng Đọc AI** trong app **ZM Tool**.
 | Hạng mục | Trạng thái |
 |---|---|
 | Engine tổng hợp đa ngôn ngữ (ONNX, CPU & GPU) | ✅ Đang chạy |
-| 1.524 giọng đọc thuộc 30 ngôn ngữ | ✅ Đang chạy |
+| 1.542 giọng đọc thuộc 30 ngôn ngữ | ✅ Đang chạy |
 | Web nghe thử + lọc theo ngôn ngữ | ✅ Đang chạy |
 | **App desktop — module trong ZM Tool** | ✅ Đang chạy |
 | **Tải giọng theo nhu cầu** (~64 MB/giọng) | ✅ Đang chạy |
@@ -210,11 +210,11 @@ module **Giọng Đọc AI** trong app **ZM Tool**.
 
 ## Kho giọng
 
-**1.524 giọng đọc thuộc 30 ngôn ngữ** — gồm **121 Tiếng Việt**, **318 Tiếng Anh**, **148 Tiếng Trung**,
+**1.542 giọng đọc thuộc 30 ngôn ngữ** — gồm **138 Tiếng Việt**, **319 Tiếng Anh**, **148 Tiếng Trung**,
 **107 Tiếng Tây Ban Nha**, **56 Tiếng Bồ Đào Nha**, **53 Tiếng Ấn Độ**, **52 Tiếng Pháp**, **52 Tiếng Ý**,
 **47 Tiếng Đức**, **46 Tiếng Nhật**, **41 Tiếng Hàn** cùng 19 ngôn ngữ khác (Ả Rập, Nga, Ba Lan, Thổ Nhĩ Kỳ, Hà Lan, Indonesia, Philippines, Ukraina, Séc, Romania, Thụy Điển…).
 
-**Tiếng Việt (121):** giọng đọc phổ thông, MC dẫn chương trình, bình luận viên bóng đá và
+**Tiếng Việt (138):** giọng đọc phổ thông, MC dẫn chương trình, bình luận viên bóng đá và
 quân sự, giọng kể truyện, giọng nhân vật (Tào Tháo, Gia Cát Lượng, Hàn Tín, Châu Tinh Trì,
 Thái giám Công Công…), giọng triết lý, giọng trung niên, giọng trending và nhiều sắc thái cảm xúc.
 
