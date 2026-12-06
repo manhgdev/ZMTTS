@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZMTTS — Thư viện giọng đọc AI Việt & Anh</title>
-  <meta name="description" content="Nghe thử miễn phí kho giọng đọc AI: 53 giọng Tiếng Việt + 18 giọng Tiếng Anh — MC, bình luận viên, kể chuyện, nhân vật.">
+  <title>ZMTTS — Thư viện giọng đọc AI đa ngôn ngữ</title>
+  <meta name="description" content="Nghe thử miễn phí kho 1.524 giọng đọc AI thuộc 30 ngôn ngữ — Tiếng Việt, Tiếng Anh, Tiếng Trung, Nhật, Hàn và nhiều ngôn ngữ khác.">
   <script>try{if(localStorage.getItem("zmtts-theme")==="dark")delete document.documentElement.dataset.theme;}catch(e){}</script>
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Mở bộ lọc" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <span class="brand-mark">ZM</span>
     <div>
       <h1>ZMTTS</h1>
-      <p>Thư viện giọng đọc AI · Việt & Anh</p>
+      <p>Thư viện giọng đọc AI · 30 ngôn ngữ</p>
     </div>
   </div>
 
@@ -27,10 +30,6 @@
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Chuyển giao diện sáng / tối" title="Chuyển giao diện sáng / tối">
     <svg id="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     <svg id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  </button>
-
-  <button id="menu-toggle" class="icon-btn" aria-label="Mở bộ lọc" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
 </header>
 
@@ -95,6 +94,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg>
 </button>
 
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

@@ -95,6 +95,11 @@
     return counts;
   }
 
+  const closeSidebar = () => {
+    el.sidebar.classList.remove("is-open");
+    el.menuToggle.setAttribute("aria-expanded", "false");
+  };
+
   function buildFacet(title, key, entries) {
     const section = document.createElement("section");
     section.className = "facet";
@@ -110,6 +115,7 @@
         state.filters[key] = state.filters[key] === value ? null : value;
         renderFacets();
         renderGrid();
+        closeSidebar();
       });
       return button;
     };
@@ -294,6 +300,7 @@
       el.search.value = "";
       renderFacets();
       renderGrid();
+      closeSidebar();
     });
 
     el.menuToggle.addEventListener("click", () => {
@@ -303,8 +310,8 @@
 
     const syncThemeIcon = () => {
       const isLight = document.documentElement.dataset.theme === "light";
-      el.themeIconSun.hidden = isLight;
-      el.themeIconMoon.hidden = !isLight;
+      el.themeIconSun.toggleAttribute("hidden", isLight);
+      el.themeIconMoon.toggleAttribute("hidden", !isLight);
       el.themeToggle.setAttribute("aria-pressed", String(isLight));
       el.themeToggle.title = isLight ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng";
     };

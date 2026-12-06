@@ -457,8 +457,8 @@ body.has-player .back-to-top {
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .topbar { gap: 12px; padding: 0 14px; }
-  .brand p { display: none; }
-  #menu-toggle { display: grid; }
+  .brand-mark, .brand p { display: none; }
+  #menu-toggle { display: grid; width: 40px; height: 40px; border-radius: 11px; }
 
   .layout { grid-template-columns: 1fr; padding: 16px 14px calc(var(--player-h) + 90px); }
 
