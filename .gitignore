@@ -1,0 +1,6 @@
+*.bk1
+*.bk2
+*.bk3
+__pycache__/
+*.pyc
+.DS_Store

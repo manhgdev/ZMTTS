@@ -17,6 +17,10 @@
     resetFilters: document.getElementById("reset-filters"),
     sidebar: document.getElementById("sidebar"),
     menuToggle: document.getElementById("menu-toggle"),
+    themeToggle: document.getElementById("theme-toggle"),
+    themeIconSun: document.getElementById("theme-icon-sun"),
+    themeIconMoon: document.getElementById("theme-icon-moon"),
+    backToTop: document.getElementById("back-to-top"),
     player: document.getElementById("player"),
     playerName: document.getElementById("player-name"),
     playerMeta: document.getElementById("player-meta"),
@@ -199,6 +203,7 @@
     el.audio.play().catch(() => {});
 
     el.player.hidden = false;
+    document.body.classList.add("has-player");
     el.playerName.textContent = voice.name;
     el.playerMeta.textContent = voice.language;
     el.timeTotal.textContent = formatTime(voice.duration);
@@ -260,6 +265,7 @@
     el.closePlayer.addEventListener("click", () => {
       el.audio.pause();
       el.player.hidden = true;
+      document.body.classList.remove("has-player");
       state.currentId = null;
       history.replaceState(null, "", location.pathname);
       refreshPlayButtons();
@@ -293,6 +299,33 @@
     el.menuToggle.addEventListener("click", () => {
       const isOpen = el.sidebar.classList.toggle("is-open");
       el.menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    const syncThemeIcon = () => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      el.themeIconSun.hidden = isLight;
+      el.themeIconMoon.hidden = !isLight;
+      el.themeToggle.setAttribute("aria-pressed", String(isLight));
+      el.themeToggle.title = isLight ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng";
+    };
+    syncThemeIcon();
+
+    el.themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      if (next === "light") document.documentElement.dataset.theme = "light";
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem("zmtts-theme", next); } catch (_) {}
+      syncThemeIcon();
+    });
+
+    const syncBackToTop = () => {
+      el.backToTop.classList.toggle("is-visible", window.scrollY > 300);
+    };
+    window.addEventListener("scroll", syncBackToTop, { passive: true });
+    syncBackToTop();
+
+    el.backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.addEventListener("keydown", (event) => {

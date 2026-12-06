@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZMTTS — Thư viện giọng đọc AI Việt & Anh</title>
   <meta name="description" content="Nghe thử miễn phí kho giọng đọc AI: 53 giọng Tiếng Việt + 18 giọng Tiếng Anh — MC, bình luận viên, kể chuyện, nhân vật.">
-  <link rel="stylesheet" href="assets/style.css">
+  <script>try{if(localStorage.getItem("zmtts-theme")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
@@ -22,6 +23,11 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="search" type="search" placeholder="Tìm giọng theo tên… (nhấn /)" autocomplete="off">
   </div>
+
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Chuyển giao diện sáng / tối" title="Chuyển giao diện sáng / tối">
+    <svg id="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
 
   <button id="menu-toggle" class="icon-btn" aria-label="Mở bộ lọc" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -85,6 +91,10 @@
   <audio id="audio" preload="none"></audio>
 </footer>
 
-<script src="assets/app.js"></script>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg>
+</button>
+
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
