@@ -123,7 +123,7 @@ def main() -> int:
     # Chỉ tạo lại giọng thư mục, giữ các nguồn khác trong cùng danh sách.
     if DATA_OUT.exists():
         existing = read_catalog(DATA_OUT)
-        voices.extend(v for v in existing if v.get("source") in {"saydi", "zmai"})
+        voices.extend(v for v in existing if v.get("source") in {"saydi", "zmai", "elevenlabs"})
     write_catalog(DATA_OUT, voices)
     total_mb = sum(v["sizeKb"] for v in voices) / 1024
     print(f"\nXong: {len(voices)} giong, tong audio {total_mb:.1f} MB -> {DATA_OUT}")

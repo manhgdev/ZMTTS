@@ -44,7 +44,11 @@ def write_catalog(path: Path, voices: list[dict]) -> None:
         if voice["id"] in seen:
             raise ValueError(f"ID giọng trùng: {voice['id']}")
         seen.add(voice["id"])
-        rows.append({key: voice.get(key) for key in FIELDS})
+        record = {key: voice.get(key) for key in FIELDS}
+        for key in ("providerId", "sha256", "scriptSource"):
+            if voice.get(key):
+                record[key] = voice[key]
+        rows.append(record)
     if not rows:
         raise ValueError("Danh sách giọng trống")
     folder = path.parent / "voices"
@@ -54,6 +58,9 @@ def write_catalog(path: Path, voices: list[dict]) -> None:
     for row in rows:
         groups[row["language"]].append(row)
         summary = {k: row[k] for k in ("id", "name", "language", "audio", "duration", "source", "gender")}
+        for key in ("providerId", "sha256"):
+            if key in row:
+                summary[key] = row[key]
         if not row["script"]:
             summary["hasScript"] = False
         summaries.append(summary)

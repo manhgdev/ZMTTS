@@ -1,7 +1,7 @@
 # ZMTTS — Bộ tổng hợp giọng nói AI đa ngôn ngữ (CPU & GPU)
 
 Engine text-to-speech **đa ngôn ngữ (30 ngôn ngữ)** hoạt động **hoàn toàn offline**, chạy mượt trên **cả CPU lẫn GPU**,
-đi kèm **1.542 giọng đọc sẵn sàng** (138 Tiếng Việt, 319 Tiếng Anh, 148 Tiếng Trung và 27 ngôn ngữ khác). Biến file văn bản, phụ đề, hay bất kỳ đoạn text nào
+đi kèm kho giọng offline và bản thu theo từng ngôn ngữ. Biến file văn bản, phụ đề, hay bất kỳ đoạn text nào
 thành audio chất lượng phát hành — trên chính máy của bạn, không giới hạn ký tự, không phí theo lượt.
 
 ### 🎧 Nghe thử toàn bộ kho giọng: **https://manhgdev.github.io/ZMTTS/**
@@ -18,7 +18,7 @@ API để nối vào script hay công cụ khác.
 
 | | |
 |---|---|
-| 🎭 **1.542 giọng đọc · 30 ngôn ngữ** | Nam, nữ, MC, bình luận viên, kể chuyện, nhân vật — không phải đi thu âm hay train |
+| 🎭 **Kho giọng · 30 ngôn ngữ** | Nam, nữ, MC, bình luận viên, kể chuyện, nhân vật — không phải đi thu âm hay train |
 | ⚡ **Chạy tốt trên cả CPU & GPU** | CPU thường đã đạt nhanh gấp 16× thời gian thực; có GPU (CUDA/DirectML/CoreML) càng tăng tốc mạnh hơn |
 | 🔒 **100% offline** | Text không rời khỏi máy. Đọc hợp đồng, bệnh án, tài liệu nội bộ mà không lo rò rỉ |
 | 💸 **Chi phí biên bằng 0** | Đọc cuốn sách 500.000 ký tự cũng miễn phí. Dịch vụ cloud tính tiền từng ký tự |
@@ -185,7 +185,7 @@ module **Giọng Đọc AI** trong app **ZM Tool**.
 | Hạng mục | Trạng thái |
 |---|---|
 | Engine tổng hợp đa ngôn ngữ (ONNX, CPU & GPU) | ✅ Đang chạy |
-| 1.542 giọng đọc thuộc 30 ngôn ngữ | ✅ Đang chạy |
+| Kho giọng offline thuộc 30 ngôn ngữ | ✅ Đang chạy |
 | Web nghe thử + lọc theo ngôn ngữ | ✅ Đang chạy |
 | **App desktop — module trong ZM Tool** | ✅ Đang chạy |
 | **Tải giọng theo nhu cầu** (~64 MB/giọng) | ✅ Đang chạy |
@@ -210,11 +210,9 @@ module **Giọng Đọc AI** trong app **ZM Tool**.
 
 ## Kho giọng
 
-**1.542 giọng đọc thuộc 30 ngôn ngữ** — gồm **138 Tiếng Việt**, **319 Tiếng Anh**, **148 Tiếng Trung**,
-**107 Tiếng Tây Ban Nha**, **56 Tiếng Bồ Đào Nha**, **53 Tiếng Ấn Độ**, **52 Tiếng Pháp**, **52 Tiếng Ý**,
-**47 Tiếng Đức**, **46 Tiếng Nhật**, **41 Tiếng Hàn** cùng 19 ngôn ngữ khác (Ả Rập, Nga, Ba Lan, Thổ Nhĩ Kỳ, Hà Lan, Indonesia, Philippines, Ukraina, Séc, Romania, Thụy Điển…).
+Kho offline có 30 ngôn ngữ. [Bảng thống kê theo ngôn ngữ](data/languages.json) được tính lại khi tạo danh mục. Kho gốc gồm 1.542 giọng. Các bản nhập từ ElevenLabs có định danh riêng cho từng cặp giọng và ngôn ngữ.
 
-**Tiếng Việt (138):** giọng đọc phổ thông, MC dẫn chương trình, bình luận viên bóng đá và
+**Tiếng Việt** gồm giọng đọc phổ thông, MC dẫn chương trình, bình luận viên bóng đá và
 quân sự, giọng kể truyện, giọng nhân vật (Tào Tháo, Gia Cát Lượng, Hàn Tín, Châu Tinh Trì,
 Thái giám Công Công…), giọng triết lý, giọng trung niên, giọng trending và nhiều sắc thái cảm xúc.
 
@@ -290,7 +288,26 @@ Ghép `audio` với `https://raw.githubusercontent.com/manhgdev/ZMTTS/main/` đ�
 
 Web hiển thị chung một mục **zmAI**. Mặc định **Tất cả** gộp các giọng tiếng Việt từ cả hai nguồn. Chọn **ZMTTS** hoặc **ElevenLabs** để lọc nguồn. Khi đọc dữ liệu, web gắn `engine: "zmai"` và giữ `source` để phân biệt cách sử dụng. Các tệp JSON gốc vẫn tách riêng. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và tự hiện thêm 48 giọng mỗi khi cuộn gần cuối danh sách. Có thể bấm **Xem thêm** nếu trình duyệt không hỗ trợ tự cuộn. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
 
-Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Danh mục xuất bản chỉ giữ giọng có audio. Trong từng ngôn ngữ, nếu trùng URL hoặc trùng tên đầy đủ sau khi chuẩn hóa khoảng trắng và chữ hoa, công cụ giữ bản hợp lệ đầu tiên. Web phát trực tiếp URL công khai của ElevenLabs. Xem số bản có URL hiện tại trong trường `previewCount` của `data/elevenlabs/voices.json`. URL có thể thay đổi hoặc hết hiệu lực. Để nhập lại từ thư mục chứa các phản hồi JSON công khai của `shared-voices`, thêm `--responses đường_dẫn_thư_mục` vào lệnh nhập bên dưới. Danh mục này không làm tăng số giọng clone offline. Muốn thêm vào kho offline cần có bản thu, lời thoại khớp và quyền clone, phân phối lại phù hợp.
+Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Danh mục xuất bản chỉ giữ giọng có audio. Trong từng ngôn ngữ, nếu trùng URL hoặc trùng tên đầy đủ sau khi chuẩn hóa khoảng trắng và chữ hoa, công cụ giữ bản hợp lệ đầu tiên. Web ưu tiên MP3 nội bộ sau khi nhập và chỉ dùng URL bên ngoài cho mục chưa chuyển sang offline. Xem số bản có URL hiện tại trong trường `previewCount` của `data/elevenlabs/voices.json`. URL có thể thay đổi hoặc hết hiệu lực. Để nhập lại từ thư mục chứa các phản hồi JSON công khai của `shared-voices`, thêm `--responses đường_dẫn_thư_mục` vào lệnh nhập bên dưới. Danh mục nguồn phục vụ tra cứu. Chỉ dữ liệu đã chuẩn bị trong `data/voices/` được sử dụng cho native TTS.
+
+### Kho native dùng chung
+
+Bản thu được phép clone và phân phối lại dùng ID `elevenlabs--<mã ngôn ngữ>--<providerId>`. Trường `source` lưu nguồn gốc. Hai ứng dụng dùng tiền tố `zmt:` khi chọn giọng. MP3 nằm trong `audio/`. Các bản mới có SHA-256, thời lượng đo bằng ffprobe, văn bản chép tự động và `scriptSource`. Nội dung chép tự động có thể sai, đặc biệt với giọng nói nhanh, tên riêng hoặc bản đa ngôn ngữ. Xem lại lời trước khi dùng cho nội dung cần độ chính xác cao.
+
+Đặt `ZMTTS_DIR` thành đường dẫn tuyệt đối tới thư mục chứa `audio/` và `data/` để dùng kho tại máy. Beta cũng đọc đường dẫn một dòng tại `data/tts/zmai/catalog-root`, còn ZM AI Tool đọc `backend/data/voices/zmtss-root`. Khi dùng kho local, ứng dụng cần có sẵn các model và runtime để tổng hợp không cần mạng. Nếu không cấu hình thư mục local, ứng dụng tải từ GitHub theo nhu cầu.
+
+Chuẩn bị dữ liệu bằng FFmpeg, ffprobe, Python có `httpx`, và trên Apple Silicon dùng `mlx-whisper` với thư mục model Whisper Large v3 Turbo đã có sẵn. Các lệnh dưới đây chạy ở khâu tạo kho, không cần Python trong runtime Rust. Chỉ chọn các bản đã được phép sử dụng. Bỏ phần `--languages vi en` để xử lý cả 10 ngôn ngữ native.
+
+```sh
+python3 tools/prepare_elevenlabs.py --languages vi en
+python3 tools/transcribe_elevenlabs.py "$WHISPER_MODEL" --languages vi en
+python3 tools/refine_elevenlabs.py "$WHISPER_MODEL" --languages vi en
+python3 tools/check_native_languages.py "$WHISPER_MODEL" --languages vi en
+python3 tools/publish_native.py --languages vi en
+python3 -m unittest tools.test_voice_catalog tools.test_elevenlabs tools.test_native_catalog
+```
+
+Các bước lưu tiến độ trong `.cache/native/`. Kiểm tra danh sách bị loại trong `.cache/native/review.json`. Lệnh `publish_native.py` chỉ tạo dữ liệu tại máy. Nó không đẩy dữ liệu lên GitHub.
 
 ### Trạng thái trên trình duyệt
 

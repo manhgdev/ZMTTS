@@ -13,7 +13,13 @@ class CatalogTest(unittest.TestCase):
         rows = read_catalog(CATALOG_PATH)
         self.assertEqual(len(rows), len({row["id"] for row in rows}))
         for summary, row in zip(index["voices"], rows, strict=True):
-            self.assertEqual(set(row), set(FIELDS))
+            expected = set(FIELDS)
+            if row["source"] == "elevenlabs":
+                expected.update(("providerId", "sha256", "scriptSource"))
+                self.assertEqual(row["id"], f"elevenlabs--{row['language']}--{row['providerId']}")
+                self.assertTrue(row["script"])
+                self.assertTrue(1 <= row["duration"] <= 20)
+            self.assertEqual(set(row), expected)
             self.assertTrue((CATALOG_PATH.parents[1] / row["audio"]).is_file())
             self.assertEqual(summary.get("hasScript", True), bool(row["script"]))
             for key in summary.keys() - {"hasScript"}:

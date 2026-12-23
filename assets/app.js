@@ -186,8 +186,9 @@
     if (includesCloud()) {
       totals.clear();
       if (source === "all") {
-        for (const { language } of offline.voices)
-          totals.set(language, (totals.get(language) || 0) + 1);
+        for (const { language, providerId } of offline.voices) {
+          if (!providerId) totals.set(language, (totals.get(language) || 0) + 1);
+        }
       }
       for (const { code, count } of cloud.labels)
         totals.set(code, (totals.get(code) || 0) + count);
@@ -204,7 +205,7 @@
     card.className = `card${isActive ? " is-active" : ""}`;
     card.dataset.id = voice.id;
 
-    const cloudVoice = voice.source === "elevenlabs";
+    const cloudVoice = Boolean(voice.providerId);
     const meta = [languageName(voice.language), voice.gender, voice.accent, voice.category,
       voice.duration ? formatTime(voice.duration) : null].filter(Boolean);
     const name = escapeHtml(voice.name);
@@ -237,14 +238,14 @@
         }
         setTimeout(() => { copy.textContent = "Sao chép ID"; }, 1800);
       };
-      return card;
+      if (!voice.audio.startsWith("audio/")) return card;
     }
 
     if (voice.script || (voice.script == null && voice.hasScript !== false)) {
       card.insertAdjacentHTML("beforeend", `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
         <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>`);
     }
-    const scriptToggle = card.querySelector(".script-toggle");
+    const scriptToggle = card.querySelector("[aria-controls]");
     if (scriptToggle) {
       scriptToggle.addEventListener("click", async () => {
         const script = card.querySelector(".script");
@@ -553,13 +554,16 @@
         if (labels[code]) {
           const data = await json("data/elevenlabs/voices/" + encodeURIComponent(code) + ".json");
           if (seq !== requestId) return;
+          const imported = new Map(local.filter(v => v.providerId).map(v => [v.providerId, v]));
           const ids = new Set();
           const urls = new Set();
           for (const voice of data.voices) {
             if (!voice.audio || ids.has(voice.providerId) || urls.has(voice.audio)) continue;
             ids.add(voice.providerId);
             urls.add(voice.audio);
-            state.voices.push({ ...voice, engine: "zmai" });
+            const native = imported.get(voice.providerId);
+            if (native && next === "all") continue;
+            state.voices.push({ ...voice, ...native, source: "elevenlabs", engine: "zmai" });
           }
         }
         info.textContent = languageName(code);
