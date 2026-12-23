@@ -13,6 +13,8 @@
   let offline, cloud, requestId = 0;
   let source = "all";
   const includesCloud = () => source !== "offline";
+  // A local MP3 does not change the original provider.
+  const fromElevenLabs = voice => voice.source === "elevenlabs";
 
 
   const catalogCache = new Map();
@@ -186,8 +188,8 @@
     if (includesCloud()) {
       totals.clear();
       if (source === "all") {
-        for (const { language, providerId } of offline.voices) {
-          if (!providerId) totals.set(language, (totals.get(language) || 0) + 1);
+        for (const voice of offline.voices) {
+          if (!fromElevenLabs(voice)) totals.set(voice.language, (totals.get(voice.language) || 0) + 1);
         }
       }
       for (const { code, count } of cloud.labels)
@@ -426,7 +428,7 @@
         const next = button.dataset.source;
         if (next === source) return;
         const code = state.filters.language;
-        selectCatalog(next, next === "offline" ? null :
+        selectCatalog(next, next === "offline" ? code :
           (next === "all" || cloud?.labels.some(item => item.code === code)) && code ? code : "vi");
       };
     }
@@ -541,8 +543,9 @@
       languages = offline.languageNames || {};
       if (next === "offline" && !Object.hasOwn(languages, code)) code = null;
       state.filters.language = code;
-      const local = offline.voices.filter(v => next === "offline" || !code || v.language === code)
-        .map(v => ({ ...v, engine: "zmai", source: "offline" }));
+      const local = offline.voices
+        .filter(v => next === "offline" ? !fromElevenLabs(v) : v.language === code)
+        .map(v => ({ ...v, engine: "zmai" }));
       state.voices = next === "elevenlabs" ? [] : local;
       if (includesCloud()) {
         cloud ??= { labels: await json("data/elevenlabs/languages.json") };
