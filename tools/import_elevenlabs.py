@@ -1,8 +1,11 @@
 """Import a language cache and optionally refresh matching ElevenLabs metadata."""
 import argparse
+import hashlib
 import json
 import os
 import re
+import time
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -60,36 +63,108 @@ def read_cache(folder, output):
     return groups
 
 
-def refresh(code, rows, key):
-    page = 0
+def apply_metadata(code, rows, batch):
+    for voice in batch:
+        row = rows.get(voice["voice_id"])
+        if row is None:
+            continue
+        # A multilingual voice can have a different preview for each language.
+        local = next((v for v in voice.get("verified_languages") or []
+                      if v.get("language") == code and v.get("preview_url")), {})
+        native = voice.get("language") == code
+        audio = local.get("preview_url") or (voice.get("preview_url") if native else None)
+        row["audio"] = audio if audio and urlsplit(audio).scheme == "https" and urlsplit(audio).hostname else None
+        row["accent"] = local.get("accent") or (voice.get("accent") if native else None)
+        for field in ("gender", "description", "category"):
+            row[field] = voice.get(field) or None
+
+
+def match_catalog(groups, batch):
+    for voice in batch:
+        uid = voice["voice_id"]
+        codes = {v.get("language") for v in voice.get("verified_languages") or []
+                 if v.get("preview_url")}
+        codes.add(voice.get("language"))
+        for code in codes:
+            if code in groups and uid in groups[code]:
+                apply_metadata(code, groups[code], [voice])
+
+
+def import_responses(groups, folder):
+    """Process one page at a time, keeping only metadata for matching IDs."""
+    found = False
+    for path in sorted(folder.glob("*.json")):
+        for voice in json.loads(path.read_text("utf-8"))["voices"]:
+            found = True
+            match_catalog(groups, [{**(voice.get("labels") or {}), **voice}])
+    if not found:
+        raise ValueError("Không có dữ liệu giọng trong thư mục phản hồi")
+
+
+def fetch_page(params, key):
+    req = Request("https://api.elevenlabs.io/v1/shared-voices?" + urlencode(params))
+    req.add_unredirected_header("xi-api-key", key)
+    for attempt in range(7):
+        try:
+            with urlopen(req, timeout=45) as response:
+                return json.load(response)
+        except HTTPError as exc:
+            if attempt == 6 or exc.code not in {429, 500, 502, 503, 504}:
+                raise
+            delay = exc.headers.get("Retry-After", "")
+            time.sleep(max(int(delay) if delay.isdigit() else 0, min(60, 8 * 2**attempt)))
+
+
+def refresh_catalog(groups, key, language=None):
+    # Fetch the full library once instead of downloading multilingual IDs 55 times.
+    wanted = {uid for rows in groups.values() for uid in rows}
     seen = set()
+    page = 0
     while True:
-        params = urlencode(dict(language=code, page=page, page_size=30))
-        req = Request("https://api.elevenlabs.io/v1/shared-voices?" + params)
-        req.add_unredirected_header("xi-api-key", key)
-        with urlopen(req, timeout=30) as response:
-            data = json.load(response)
+        params = dict(page=page, page_size=100)
+        if language:
+            params["language"] = language
+        data = fetch_page(params, key)
         batch = data["voices"]
         ids = {voice["voice_id"] for voice in batch}
         if data.get("has_more") and not ids - seen:
-            raise ValueError(f"API lặp trang {page} ({code})")
+            raise ValueError(f"API lặp trang {page}")
         seen.update(ids)
-        for voice in batch:
-            row = rows.get(voice["voice_id"])
-            if row is None:
-                continue
-            # A multilingual voice can have a different preview for each language.
-            local = next((v for v in voice.get("verified_languages") or []
-                          if v.get("language") == code and v.get("preview_url")), {})
-            native = voice.get("language") == code
-            audio = local.get("preview_url") or (voice.get("preview_url") if native else None)
-            row["audio"] = audio if audio and urlsplit(audio).scheme == "https" and urlsplit(audio).hostname else None
-            row["accent"] = local.get("accent") or (voice.get("accent") if native else None)
-            for field in ("gender", "description", "category"):
-                row[field] = voice.get(field) or None
-        if not data.get("has_more") or seen.issuperset(rows):
+        match_catalog(groups, batch)
+        if not data.get("has_more") or seen.issuperset(wanted):
             break
         page += 1
+
+
+def refresh(code, rows, key):
+    refresh_catalog({code: rows}, key, code)
+
+
+def playable_only(groups, checks=None):
+    """Keep verified URL pairs. Stop if any check is incomplete or transient."""
+    kept = {}
+    for code, rows in groups.items():
+        urls = set()
+        names = set()
+        for uid, row in rows.items():
+            audio = row.get("audio")
+            if not audio:
+                continue
+            if checks is not None:
+                result = checks.get(hashlib.sha256(audio.encode()).hexdigest())
+                if result in {"404", "410", "format"}:
+                    continue
+                if result != "ok":
+                    raise ValueError(f"Chưa xác minh audio {code}/{uid}: {result}")
+            name = " ".join(row.get("name", uid).casefold().split())
+            if audio in urls or name in names:
+                continue
+            names.add(name)
+            urls.add(audio)
+            kept.setdefault(code, {})[uid] = row
+    if not kept:
+        raise ValueError("Chưa có audio hợp lệ, giữ nguyên danh mục")
+    return kept
 
 
 def write(groups, output):
@@ -106,26 +181,41 @@ def write(groups, output):
                    recordCount=sum(len(g) for g in groups.values()),
                    languageCount=len(labels), previewCount=sum(bool(r["audio"]) for g in groups.values() for r in g.values()))
     _save(output / "voices.json", summary)
+    for path in pages.glob("*.json"):
+        if path.stem not in groups and re.fullmatch("[a-z]{2,3}", path.stem):
+            path.unlink()
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
+    parser.add_argument("--responses", type=Path, help="Thư mục JSON trả về từ shared-voices")
     parser.add_argument("--sync", nargs="+", metavar="CODE", help="vi en ... hoặc all")
+    parser.add_argument("--checks", type=Path, help="JSONL chứa cặp SHA-256 URL và kết quả kiểm tra audio")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     if args.output.resolve() in {OUTPUT.parent.resolve(), (OUTPUT.parent / "voices").resolve()}:
         parser.error("Không ghi đè kho offline")
     groups = read_cache(args.cache, args.output)
+    if args.responses:
+        import_responses(groups, args.responses)
     if args.sync:
         key = os.environ.get("ELEVENLABS_API_KEY")
         if not key:
             parser.error("Thiếu ELEVENLABS_API_KEY")
-        for code in (groups if args.sync == ["all"] else dict.fromkeys(args.sync)):
-            if code not in groups:
-                parser.error(f"Không có ngôn ngữ {code}")
-            refresh(code, groups[code], key)
+        if args.sync == ["all"]:
+            refresh_catalog(groups, key)
+        else:
+            for code in dict.fromkeys(args.sync):
+                if code not in groups:
+                    parser.error(f"Không có ngôn ngữ {code}")
+                refresh(code, groups[code], key)
+    if args.checks or args.output.resolve() == OUTPUT.resolve():
+        checks = None
+        if args.checks:
+            checks = dict(json.loads(line) for line in args.checks.read_text("utf-8").splitlines())
+        groups = playable_only(groups, checks)
     print(write(groups, args.output))
 
 

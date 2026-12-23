@@ -288,9 +288,13 @@ Ghép `audio` với `https://raw.githubusercontent.com/manhgdev/ZMTTS/main/` đ�
 
 ## Danh mục ElevenLabs
 
-Web hiển thị chung một mục **zmAI**. Mặc định **Tất cả** gộp 138 giọng offline và 1.031 giọng cloud tiếng Việt. Chọn **Offline** hoặc **Cloud** để lọc nguồn. Khi đọc dữ liệu, web gắn `engine: "zmai"` và giữ `source` để phân biệt cách sử dụng. Các tệp JSON gốc vẫn tách riêng. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và hiển thị 48 giọng mỗi trang. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
+Web hiển thị chung một mục **zmAI**. Mặc định **Tất cả** gộp các giọng tiếng Việt từ cả hai nguồn. Chọn **ZMTTS** hoặc **ElevenLabs** để lọc nguồn. Khi đọc dữ liệu, web gắn `engine: "zmai"` và giữ `source` để phân biệt cách sử dụng. Các tệp JSON gốc vẫn tách riêng. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và tự hiện thêm 48 giọng mỗi khi cuộn gần cuối danh sách. Có thể bấm **Xem thêm** nếu trình duyệt không hỗ trợ tự cuộn. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
 
-Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Nút nghe thử chỉ xuất hiện khi có URL nghe thử. Danh mục này không làm tăng số giọng clone offline. Muốn thêm vào kho offline cần có bản thu, lời thoại khớp và quyền clone, phân phối lại phù hợp.
+Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Danh mục xuất bản chỉ giữ giọng có audio. Trong từng ngôn ngữ, nếu trùng URL hoặc trùng tên đầy đủ sau khi chuẩn hóa khoảng trắng và chữ hoa, công cụ giữ bản hợp lệ đầu tiên. Web phát trực tiếp URL công khai của ElevenLabs. Xem số bản có URL hiện tại trong trường `previewCount` của `data/elevenlabs/voices.json`. URL có thể thay đổi hoặc hết hiệu lực. Để nhập lại từ thư mục chứa các phản hồi JSON công khai của `shared-voices`, thêm `--responses đường_dẫn_thư_mục` vào lệnh nhập bên dưới. Danh mục này không làm tăng số giọng clone offline. Muốn thêm vào kho offline cần có bản thu, lời thoại khớp và quyền clone, phân phối lại phù hợp.
+
+### Trạng thái trên trình duyệt
+
+Trang lưu nguồn, ngôn ngữ, tìm kiếm, sắp xếp, vị trí cuộn, số thẻ, giọng đã chọn, thời điểm phát, tốc độ và âm lượng theo từng tab trong `sessionStorage`. Khi mở lại trang, `localStorage` cung cấp trạng thái gần nhất. F5 sẽ thử phát tiếp nếu trước đó đang nghe. Nếu trình duyệt chặn tự phát, bấm phát để tiếp tục. Các trang JSON được giữ trong bộ nhớ và kiểm tra lại với máy chủ khi tải lại trang. Không lưu khóa API hoặc audio vào bộ nhớ này.
 
 ### Đọc dữ liệu
 
@@ -328,7 +332,7 @@ python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache
 python3 -m unittest tools.test_voice_catalog tools.test_elevenlabs
 ```
 
-Lệnh nhập chỉ đọc cache và giữ metadata đã có theo từng cặp ID và ngôn ngữ. Nếu cache thiếu một ngôn ngữ đã có, công cụ dừng trước khi ghi. Dùng `--output` trỏ tới một thư mục trống riêng khi thử dữ liệu con. Bản ghi trùng hệt trong một ngôn ngữ được gộp. Hai tên khác nhau cho cùng ID trong cùng ngôn ngữ sẽ báo lỗi để kiểm tra nguồn.
+Lệnh nhập đọc cache và giữ metadata đã có theo từng cặp ID và ngôn ngữ. Để kiểm tra trước khi xuất, thêm `--checks file.jsonl` với mỗi dòng là một cặp `["sha256-của-URL", "ok"]`. Các trạng thái `404`, `410` và `format` loại bản lỗi. Thiếu kết quả hoặc gặp lỗi tạm thời sẽ dừng ghi. Nếu không truyền tệp kiểm tra, công cụ chỉ lọc theo URL và bản trùng. Nếu cache thiếu một ngôn ngữ đã có, công cụ dừng trước khi ghi. Dùng `--output` trỏ tới một thư mục trống riêng khi thử dữ liệu con. Bản ghi trùng hệt trong một ngôn ngữ được gộp. Hai tên khác nhau cho cùng ID trong cùng ngôn ngữ sẽ báo lỗi để kiểm tra nguồn.
 
 Nếu có quyền truy cập [API danh mục ElevenLabs](https://elevenlabs.io/docs/api-reference/voices/voice-library/get-shared), đặt `ELEVENLABS_API_KEY` trong môi trường của công cụ nhập và chạy một trong hai lệnh sau. Không đưa khóa vào website hoặc JSON.
 
@@ -337,4 +341,4 @@ python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache --sync vi 
 python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache --sync all
 ```
 
-Công cụ phân trang, chỉ bổ sung metadata cho ID có sẵn và chọn URL nghe thử khớp ngôn ngữ. Nếu API báo lỗi, quá trình dừng trước khi ghi danh mục. Website không gọi API bằng khóa và không tự tạo audio tính phí.
+Với `--sync all`, công cụ duyệt một lần toàn bộ thư viện theo trang 100 giọng, tự chờ khi API giới hạn tốc độ, chỉ bổ sung metadata cho ID có sẵn và chọn URL nghe thử khớp ngôn ngữ. Nếu API báo lỗi, quá trình dừng trước khi ghi danh mục. Website không gọi API bằng khóa và không tự tạo audio tính phí.

@@ -6,7 +6,7 @@
   <title>ZMTTS — Thư viện giọng đọc AI đa ngôn ngữ</title>
   <meta name="description" content="Nghe thử miễn phí kho 1.542 giọng đọc AI thuộc 30 ngôn ngữ — Tiếng Việt, Tiếng Anh, Tiếng Trung, Nhật, Hàn và nhiều ngôn ngữ khác.">
   <script>try{if(localStorage.getItem("zmtts-theme")==="dark")delete document.documentElement.dataset.theme;}catch(e){}</script>
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
     <span class="brand-mark">ZM</span>
     <div>
       <h1>zmAI</h1>
-      <p id="subtitle">Thư viện giọng đọc AI · 30 ngôn ngữ</p>
+      <p id="subtitle">Thư viện giọng đọc AI</p>
     </div>
   </div>
 
@@ -42,8 +42,8 @@
   <main class="content">
     <div class="sources" role="group" aria-label="Nguồn giọng">
       <button type="button" data-source="all" aria-pressed="true">Tất cả</button>
-      <button type="button" data-source="offline" aria-pressed="false">Offline</button>
-      <button type="button" data-source="elevenlabs" aria-pressed="false">Cloud</button>
+      <button type="button" data-source="offline" aria-pressed="false">ZMTTS</button>
+      <button type="button" data-source="elevenlabs" aria-pressed="false">ElevenLabs</button>
       <span id="catalog-info"></span>
     </div>
     <div class="content-head">
@@ -61,11 +61,10 @@
     <p id="catalog-status" role="status" hidden></p>
     <div id="grid" class="grid"></div>
     <p id="empty" class="empty" hidden>Không tìm thấy giọng nào khớp bộ lọc.</p>
-    <nav id="pages" aria-label="Phân trang" hidden>
-      <button class="chip-btn" type="button" id="page-prev">Trang trước</button>
-      <span id="page-number" aria-live="polite"></span>
-      <button class="chip-btn" type="button" id="page-next">Trang sau</button>
-    </nav>
+    <div id="more" hidden>
+      <span id="shown" aria-live="polite"></span>
+      <button class="chip-btn" type="button" id="load-more">Xem thêm</button>
+    </div>
   </main>
 </div>
 
@@ -106,6 +105,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg>
 </button>
 
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=13"></script>
 </body>
 </html>

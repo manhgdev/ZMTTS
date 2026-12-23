@@ -491,8 +491,8 @@ body.has-player .back-to-top {
   body.has-player .back-to-top { bottom: calc(var(--player-h) + 78px); }
 }
 
-/* Nguồn giọng và phân trang ElevenLabs */
-.sources, #pages:not([hidden]), .provider-id {
+/* Nguồn giọng và tải thêm */
+.sources, #more:not([hidden]), .provider-id {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -514,7 +514,7 @@ body.has-player .back-to-top {
   background: var(--accent-soft);
   color: var(--active-text);
 }
-#catalog-info, #pages, #catalog-status, .provider-id {
+#catalog-info, #more, #catalog-status, .provider-id {
   color: var(--text-dim);
   font-size: 12.5px;
 }
@@ -523,9 +523,9 @@ body.has-player .back-to-top {
 .provider-id { justify-content: space-between; margin-top: auto; padding-top: 12px; }
 .provider-id code { user-select: all; overflow-wrap: anywhere; }
 .provider-id .script-toggle { margin: 0; }
-#pages { justify-content: center; margin: 24px auto; }
-#pages button:disabled { cursor: default; opacity: 0.45; }
+#more { justify-content: center; margin: 24px auto; }
 @media (max-width: 540px) {
+  .sources button { padding: 8px 10px; }
   #catalog-info:not(:empty) { width: 100%; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .content { min-width: 0; }

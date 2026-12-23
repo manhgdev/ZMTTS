@@ -14,14 +14,16 @@ class ElevenLabsTest(unittest.TestCase):
         labels = json.loads((directory / "languages.json").read_bytes())
         summary = json.loads((directory / "voices.json").read_bytes())
         counts = {item["code"]: item["count"] for item in labels}
-        self.assertEqual(len(counts), 55)
-        self.assertEqual(counts["vi"], 1031)
+        self.assertTrue(0 < len(counts) <= 55)
+        self.assertTrue(0 < counts["vi"] <= 1031)
         self.assertEqual({f.stem for f in (directory / "voices").glob("*.json")}, set(counts))
         pairs, ids = set(), set()
         previews = 0
         for code, count in counts.items():
             rows = json.loads((directory / "voices" / f"{code}.json").read_bytes())["voices"]
             self.assertEqual(len(rows), count)
+            self.assertEqual(len({r["audio"] for r in rows}), count)
+            self.assertEqual(len({" ".join(r["name"].casefold().split()) for r in rows}), count)
             for row in rows:
                 self.assertEqual(set(row), {"id", "name", "source", "providerId", "language", *importer.OPTIONAL})
                 self.assertEqual(row["source"], "elevenlabs")
@@ -33,10 +35,33 @@ class ElevenLabsTest(unittest.TestCase):
                 if row["audio"]:
                     self.assertTrue(row["audio"].startswith("https://"))
                     previews += 1
-        self.assertEqual((len(ids), len(pairs)), (8158, 13802))
+        self.assertEqual(previews, len(pairs))
+        self.assertTrue(0 < len(ids) <= 8158)
+        self.assertTrue(len(ids) <= len(pairs) <= 13802)
         self.assertEqual(summary, dict(source="elevenlabs", uniqueCount=len(ids),
                                        recordCount=len(pairs), languageCount=len(counts),
                                        previewCount=previews))
+
+    def test_remove_duplicates_in_each_language(self):
+        groups = {"vi": {"1": {"name": "Lan  Anh", "audio": "one"},
+                         "2": {"name": "lan anh", "audio": "two"},
+                         "3": {"name": "Lan", "audio": "one"}},
+                  "en": {"1": {"name": "Lan Anh", "audio": "other"}}}
+        result = importer.playable_only(groups)
+        self.assertEqual(list(result["vi"]), ["1"])
+        self.assertEqual(list(result["en"]), ["1"])
+
+    def test_prune_requires_complete_checks_and_keeps_other_languages(self):
+        groups = {"vi": {"a": {"audio": "one"}, "b": {"audio": None}},
+                  "en": {"a": {"audio": "two"}}}
+        results = {importer.hashlib.sha256(b"one").hexdigest(): "ok"}
+        with self.assertRaises(ValueError):
+            importer.playable_only(groups, results)
+        results[importer.hashlib.sha256(b"two").hexdigest()] = "429"
+        with self.assertRaises(ValueError):
+            importer.playable_only(groups, results)
+        results[importer.hashlib.sha256(b"two").hexdigest()] = "404"
+        self.assertEqual(importer.playable_only(groups, results), {"vi": {"a": {"audio": "one"}}})
 
     def test_repeat_import_preserves_names_and_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -65,6 +90,35 @@ class ElevenLabsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "thiếu ngôn ngữ: en"):
                 importer.read_cache(root, out)
             self.assertFalse((out / "voices/vi.json").exists())
+
+    def test_public_previews_require_matching_id_and_language(self):
+        groups = {"vi": {"a": {}, "b": {}}, "fr": {"a": {}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "en.json").write_text(json.dumps({"voices": [
+                dict(voice_id="a", language="en", preview_url="https://example.org/en.mp3",
+                     verified_languages=[dict(language="vi", preview_url="https://example.org/vi.mp3")])
+            ]}))
+            importer.import_responses(groups, folder)
+        self.assertEqual(groups["vi"]["a"]["audio"], "https://example.org/vi.mp3")
+        self.assertEqual(groups["vi"]["b"], {})
+        self.assertEqual(groups["fr"]["a"], {})
+
+    def test_sync_all_reads_multilingual_voice_once_and_retries(self):
+        groups = {"en": {"a": {}}, "vi": {"a": {}}, "fr": {"a": {}}}
+        data = dict(has_more=False, voices=[dict(voice_id="a", language="en",
+            preview_url="https://example.org/en.mp3", verified_languages=[
+                dict(language="vi", preview_url="https://example.org/vi.mp3")])])
+        limited = importer.HTTPError("https://example.org", 429, "limited", {"Retry-After":"15"}, None)
+        with patch.object(importer.time, "sleep") as sleep, patch.object(
+                importer, "urlopen", side_effect=[limited, io.BytesIO(json.dumps(data).encode())]) as api:
+            importer.refresh_catalog(groups, "test")
+        sleep.assert_called_once_with(15)
+        self.assertEqual(api.call_count, 2)
+        self.assertNotIn("language=", api.call_args.args[0].full_url)
+        self.assertEqual(groups["en"]["a"]["audio"], "https://example.org/en.mp3")
+        self.assertEqual(groups["vi"]["a"]["audio"], "https://example.org/vi.mp3")
+        self.assertEqual(groups["fr"]["a"], {})
 
     def test_sync_uses_matching_language_and_paginates(self):
         rows = {"a": {}, "b": {}}

@@ -9,14 +9,27 @@
   const PAGE_SIZE = 48;
   const sources = document.querySelectorAll("[data-source]");
   const status = document.getElementById("catalog-status");
-  const pages = document.getElementById("pages");
+  const more = document.getElementById("more");
   let offline, cloud, requestId = 0;
   let source = "all";
-  const paged = () => source !== "offline";
-  let page = 1;
+  const includesCloud = () => source !== "offline";
 
+
+  const catalogCache = new Map();
   async function json(url) {
-    const response = await fetch(url);
+    // Revalidate via HTTP on reload. Keep only the latest language pages in memory.
+    if (catalogCache.has(url)) return catalogCache.get(url);
+    const request = fetchJson(url).catch(error => {
+      catalogCache.delete(url);
+      throw error;
+    });
+    if (catalogCache.size >= 6) catalogCache.delete(catalogCache.keys().next().value);
+    catalogCache.set(url, request);
+    return request;
+  }
+
+  async function fetchJson(url) {
+    const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error("HTTP " + response.status);
     return response.json();
   }
@@ -148,7 +161,7 @@
       button.setAttribute("aria-pressed", String(state.filters[key] === value));
       button.innerHTML = `<span>${escapeHtml(label)}</span><span class="count">${count}</span>`;
       button.addEventListener("click", () => {
-        if (paged()) {
+        if (includesCloud()) {
           closeSidebar();
           if (value !== state.filters.language) selectCatalog(source, value);
           return;
@@ -161,7 +174,7 @@
       return button;
     };
 
-    if (!paged()) section.appendChild(makeButton(null, "Tất cả", state.voices.length));
+    if (!includesCloud()) section.appendChild(makeButton(null, "Tất cả", state.voices.length));
     entries.forEach(([value, count]) => {
       section.appendChild(makeButton(value, languageName(value), count));
     });
@@ -170,7 +183,7 @@
 
   function renderFacets() {
     const totals = countBy("language");
-    if (paged()) {
+    if (includesCloud()) {
       totals.clear();
       if (source === "all") {
         for (const { language } of offline.voices)
@@ -191,27 +204,25 @@
     card.className = `card${isActive ? " is-active" : ""}`;
     card.dataset.id = voice.id;
 
-    if (voice.source === "elevenlabs") {
-      const info = [languageName(voice.language), voice.gender, voice.accent, voice.category,
-        voice.audio ? "Có bản nghe thử" : "Chưa có bản nghe thử"].filter(Boolean);
-      card.innerHTML = `
-        <div class="card-top">
-          ${voice.audio ? '<button class="card-play" type="button"></button>' : ""}
-          <div class="card-title">
-            <h3>${escapeHtml(voice.name)}</h3>
-            <div class="sub">${escapeHtml(info.join(" · "))}</div>
-          </div>
+    const cloudVoice = voice.source === "elevenlabs";
+    const meta = [languageName(voice.language), voice.gender, voice.accent, voice.category,
+      voice.duration ? formatTime(voice.duration) : null].filter(Boolean);
+    const name = escapeHtml(voice.name);
+    const scriptId = `script-${voice.id}`;
+    card.innerHTML = `
+      <div class="card-top">
+        <button class="card-play" type="button" aria-label="Nghe thử ${name}">${isActive && !el.audio.paused ? ICON_PAUSE : ICON_PLAY}</button>
+        <div class="card-title">
+          <h3>${name}</h3>
+          <div class="sub">${escapeHtml(meta.join(" · "))}</div>
         </div>
-        <div class="provider-id"><code>${escapeHtml(voice.providerId)}</code>
-          <button type="button" class="script-toggle">Sao chép ID</button>
-        </div>`;
-      const play = card.querySelector(".card-play");
-      if (play) {
-        play.textContent = isActive && !el.audio.paused ? ICON_PAUSE : ICON_PLAY;
-        play.setAttribute("aria-label", "Nghe thử " + voice.name);
-        play.onclick = () => playVoice(voice.id);
-      }
-      const copy = card.querySelector(".script-toggle");
+      </div>`;
+    card.querySelector(".card-play")?.addEventListener("click", () => playVoice(voice.id));
+
+    if (cloudVoice) {
+      card.insertAdjacentHTML("beforeend", `<div class="provider-id"><code>${escapeHtml(voice.providerId)}</code>
+        <button type="button" class="script-toggle">Sao chép ID</button></div>`);
+      const copy = card.querySelector("button.script-toggle");
       copy.onclick = async () => {
         try {
           await navigator.clipboard.writeText(voice.providerId);
@@ -229,24 +240,10 @@
       return card;
     }
 
-    const scriptId = `script-${voice.id}`;
-    const isPlaying = isActive && !el.audio.paused;
-    const name = escapeHtml(voice.name);
-
-    card.innerHTML = `
-      <div class="card-top">
-        <button class="card-play" type="button" aria-label="Nghe thử ${name}">${isPlaying ? ICON_PAUSE : ICON_PLAY}</button>
-        <div class="card-title">
-          <h3>${name}</h3>
-          <div class="sub">${escapeHtml(languageName(voice.language))} · ${formatTime(voice.duration)}</div>
-        </div>
-      </div>
-      ${(voice.script || (voice.script == null && voice.hasScript !== false)) ? `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
-      <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>` : ""}
-    `;
-
-    card.querySelector(".card-play").addEventListener("click", () => playVoice(voice.id));
-
+    if (voice.script || (voice.script == null && voice.hasScript !== false)) {
+      card.insertAdjacentHTML("beforeend", `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
+        <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>`);
+    }
     const scriptToggle = card.querySelector(".script-toggle");
     if (scriptToggle) {
       scriptToggle.addEventListener("click", async () => {
@@ -274,23 +271,21 @@
 
   function renderGrid() {
     applyFilters();
-    page = 1;
-    renderPage();
+    el.grid.replaceChildren();
+    appendBatch();
     el.empty.hidden = state.visible.length > 0;
     el.resultCount.textContent = `${state.visible.length} giọng${
       state.visible.length !== state.voices.length ? ` / ${state.voices.length}` : ""
     }`;
   }
 
-  function renderPage() {
-    const start = (page - 1) * PAGE_SIZE;
-    const rows = paged() ? state.visible.slice(start, start + PAGE_SIZE) : state.visible;
-    el.grid.replaceChildren(...rows.map(createCard));
-    const total = Math.ceil(state.visible.length / PAGE_SIZE);
-    pages.hidden = !paged() || total <= 1;
-    document.getElementById("page-number").textContent = `Trang ${page} / ${total}`;
-    document.getElementById("page-prev").disabled = page <= 1;
-    document.getElementById("page-next").disabled = page >= total;
+  function appendBatch() {
+    const start = el.grid.childElementCount;
+    const rows = state.visible.slice(start, start + PAGE_SIZE);
+    el.grid.append(...rows.map(createCard));
+    const shown = el.grid.childElementCount;
+    more.hidden = shown >= state.visible.length;
+    document.getElementById("shown").textContent = `Đã hiện ${shown} / ${state.visible.length} giọng`;
   }
 
   function refreshPlayButtons() {
@@ -306,9 +301,18 @@
 
   /* ---------- trình phát ---------- */
 
-  function playVoice(id) {
+  function startPlayback() {
+    el.audio.play().catch(error => {
+      if (error.name === "NotAllowedError" && state.currentId) {
+        el.playerMeta.textContent = "Nhấn phát để nghe tiếp";
+        refreshPlayButtons();
+      }
+    });
+  }
+
+  function playVoice(id, resume = null) {
     if (id === state.currentId) {
-      if (el.audio.paused) el.audio.play(); else el.audio.pause();
+      if (el.audio.paused) startPlayback(); else el.audio.pause();
       return;
     }
 
@@ -316,50 +320,55 @@
     if (!voice?.audio) return;
 
     state.currentId = id;
+    el.audio.preload = "metadata";
     el.audio.src = voice.audio;
+    el.audio.onloadedmetadata = () => {
+      if (state.currentId !== id) return;
+      if (resume?.time > 0 && resume.time < el.audio.duration) el.audio.currentTime = resume.time;
+      el.audio.playbackRate = SPEEDS[state.speedIndex];
+    };
     el.audio.playbackRate = SPEEDS[state.speedIndex];
     el.seek.value = "0";
     el.timeNow.textContent = "0:00";
-    el.audio.play().catch(() => {});
+    if (!resume || resume.playing) startPlayback();
 
     el.player.hidden = false;
     document.body.classList.add("has-player");
     el.playerName.textContent = voice.name;
     el.playerMeta.textContent = languageName(voice.language);
     el.timeTotal.textContent = formatTime(voice.duration);
-    if (!voice.providerId) history.replaceState(null, "", `#${id}`);
+    history.replaceState(null, "", voice.providerId ? location.pathname + location.search : `#${id}`);
     refreshPlayButtons();
   }
 
   function step(offset) {
-    if (paged()) {
-      const playable = state.visible.filter(v => v.audio);
-      if (!playable.length) return;
-      const current = playable.findIndex(v => v.id === state.currentId);
-      const next = playable[(current + offset + playable.length) % playable.length];
-      page = Math.floor(state.visible.indexOf(next) / PAGE_SIZE) + 1;
-      renderPage();
-      playVoice(next.id);
-      return;
-    }
-    if (!state.visible.length) return;
-    const index = state.visible.findIndex((voice) => voice.id === state.currentId);
-    const nextIndex = (index + offset + state.visible.length) % state.visible.length;
-    playVoice(state.visible[nextIndex].id);
+    const playable = state.visible.filter(v => v.audio);
+    if (!playable.length) return;
+    const current = playable.findIndex(v => v.id === state.currentId);
+    const next = playable[(current + offset + playable.length) % playable.length];
+    const index = state.visible.indexOf(next);
+    while (el.grid.childElementCount <= index) appendBatch();
+    playVoice(next.id);
   }
 
   function bindPlayer() {
     el.toggle.addEventListener("click", () => {
-      if (el.audio.paused) el.audio.play(); else el.audio.pause();
+      if (el.audio.paused) startPlayback(); else el.audio.pause();
     });
     el.prev.addEventListener("click", () => step(-1));
     el.next.addEventListener("click", () => step(1));
     el.audio.addEventListener("error", () => {
       if (state.currentId) el.playerMeta.textContent = "Không tải được bản nghe thử";
     });
-    el.audio.addEventListener("play", refreshPlayButtons);
+    el.audio.addEventListener("play", () => {
+      const voice = findVoice(state.currentId);
+      if (voice) el.playerMeta.textContent = languageName(voice.language);
+      refreshPlayButtons();
+    });
     el.audio.addEventListener("pause", refreshPlayButtons);
-    el.audio.addEventListener("ended", () => step(1));
+    el.audio.addEventListener("ended", () => {
+      if (state.visible.some(v => v.audio && v.id !== state.currentId)) step(1);
+    });
 
     el.audio.addEventListener("loadedmetadata", () => {
       el.timeTotal.textContent = formatTime(el.audio.duration);
@@ -400,6 +409,9 @@
       el.player.hidden = true;
       document.body.classList.remove("has-player");
       state.currentId = null;
+      el.audio.onloadedmetadata = null;
+      el.audio.removeAttribute("src");
+      el.audio.load();
       history.replaceState(null, "", location.pathname);
       refreshPlayButtons();
     });
@@ -417,12 +429,12 @@
           (next === "all" || cloud?.labels.some(item => item.code === code)) && code ? code : "vi");
       };
     }
-    for (const [id, offset] of [["page-prev", -1], ["page-next", 1]]) {
-      document.getElementById(id).onclick = () => {
-        page += offset;
-        renderPage();
-        window.scrollTo(0, 0);
-      };
+    document.getElementById("load-more").onclick = appendBatch;
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !more.hidden) appendBatch();
+      }, { rootMargin: "600px 0px" });
+      observer.observe(more);
     }
     let searchTimer;
     el.search.addEventListener("input", () => {
@@ -440,7 +452,7 @@
     });
 
     el.resetFilters.addEventListener("click", () => {
-      if (paged()) {
+      if (includesCloud()) {
         closeSidebar();
         selectCatalog(source, "vi");
         return;
@@ -500,10 +512,10 @@
 
   /* ---------- khởi động ---------- */
 
-  async function selectCatalog(next, code) {
+  async function selectCatalog(next, code, saved = null) {
     const seq = ++requestId;
     if (state.currentId) el.closePlayer.click();
-    if (next !== source) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     source = next;
     sources.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.source === next)));
     state.filters = { query: "", language: code };
@@ -511,44 +523,62 @@
     state.visible = [];
     state.sort = el.sort.value = "name";
     el.search.value = "";
-    el.search.placeholder = paged() ? "Tìm tên, ID…" : "Tìm giọng theo tên… (nhấn /)";
+    el.search.placeholder = includesCloud() ? "Tìm tên, ID…" : "Tìm giọng theo tên… (nhấn /)";
     el.search.disabled = true;
-    document.getElementById("sorting").hidden = paged();
+    document.getElementById("sorting").hidden = includesCloud();
     const info = document.getElementById("catalog-info");
     info.textContent = "";
     el.grid.replaceChildren();
     el.facets.replaceChildren();
     el.resultCount.textContent = "";
-    pages.hidden = el.empty.hidden = true;
+    more.hidden = el.empty.hidden = true;
     status.hidden = false;
     status.textContent = "Đang tải danh sách giọng…";
     try {
       offline ??= await json(DATA_URL);
       if (seq !== requestId) return;
       languages = offline.languageNames || {};
-      const local = offline.voices.filter(v => !code || v.language === code)
+      if (next === "offline" && !Object.hasOwn(languages, code)) code = null;
+      state.filters.language = code;
+      const local = offline.voices.filter(v => next === "offline" || !code || v.language === code)
         .map(v => ({ ...v, engine: "zmai", source: "offline" }));
       state.voices = next === "elevenlabs" ? [] : local;
-      if (paged()) {
+      if (includesCloud()) {
         cloud ??= { labels: await json("data/elevenlabs/languages.json") };
         if (seq !== requestId) return;
         const labels = Object.fromEntries(cloud.labels.map(item => [item.code, item.name]));
         languages = next === "all" ? { ...labels, ...languages } : labels;
+        if (!Object.hasOwn(languages, code) && code !== "vi") return selectCatalog(next, "vi");
         renderFacets();
         if (labels[code]) {
           const data = await json("data/elevenlabs/voices/" + encodeURIComponent(code) + ".json");
           if (seq !== requestId) return;
-          state.voices.push(...data.voices.map(v => ({ ...v, engine: "zmai" })));
+          const ids = new Set();
+          const urls = new Set();
+          for (const voice of data.voices) {
+            if (!voice.audio || ids.has(voice.providerId) || urls.has(voice.audio)) continue;
+            ids.add(voice.providerId);
+            urls.add(voice.audio);
+            state.voices.push({ ...voice, engine: "zmai" });
+          }
         }
         info.textContent = languageName(code);
       } else {
         renderFacets();
       }
+      const scope = { all: "Tất cả nguồn", offline: "ZMTTS", elevenlabs: "ElevenLabs" };
       document.getElementById("subtitle").textContent =
-        "Thư viện giọng đọc AI · " + Object.keys(languages).length + " ngôn ngữ";
+        scope[next] + " · " + Object.keys(languages).length + " ngôn ngữ";
       el.search.disabled = false;
       status.hidden = true;
+      if (saved) {
+        state.filters.query = el.search.value = typeof saved.query === "string" ? saved.query : "";
+        if (next === "offline" && [...el.sort.options].some(o => o.value === saved.sort))
+          state.sort = el.sort.value = saved.sort;
+      }
       renderGrid();
+      if (saved) restoreView(saved);
+      scheduleSave();
     } catch (error) {
       if (seq !== requestId) return;
       if (next === "all" && state.voices.length) {
@@ -565,13 +595,87 @@
     }
   }
 
+  const VIEW_KEY = "zmtts-view-v1";
+  let saveTimer;
+  function readView() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(VIEW_KEY) || localStorage.getItem(VIEW_KEY));
+      if (saved && [...sources].some(b => b.dataset.source === saved.source)) return saved;
+    } catch {}
+    return null;
+  }
+
+  function saveView() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (el.search.disabled || !state.voices.length) return;
+    const rect = el.grid.getBoundingClientRect();
+    const anchor = document.elementFromPoint(rect.left + 30, Math.round(innerHeight / 2))?.closest(".card");
+    const view = JSON.stringify({
+      anchor: anchor?.dataset.id, top: anchor?.getBoundingClientRect().top,
+      source, language: state.filters.language, query: el.search.value, sort: state.sort,
+      shown: el.grid.childElementCount, y: window.scrollY, sidebar: el.sidebar.scrollTop,
+      id: state.currentId, time: el.audio.currentTime, playing: !el.audio.paused && !el.audio.ended,
+      volume: el.audio.volume, speed: state.speedIndex,
+    });
+    try { sessionStorage.setItem(VIEW_KEY, view); } catch {}
+    try { localStorage.setItem(VIEW_KEY, view); } catch {}
+  }
+
+  function scheduleSave() {
+    if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; saveView(); }, 300);
+  }
+
+  function restoreView(saved) {
+    const target = Math.min(Number(saved.shown) || PAGE_SIZE, state.visible.length);
+    while (el.grid.childElementCount < target) appendBatch();
+    if (Number.isInteger(saved.speed) && SPEEDS[saved.speed]) state.speedIndex = saved.speed;
+    el.speed.textContent = SPEEDS[state.speedIndex] + "×";
+    if (Number.isFinite(saved.volume)) {
+      el.audio.volume = Math.max(0, Math.min(1, saved.volume));
+      el.volume.value = String(el.audio.volume);
+    }
+    if (saved.id && findVoice(saved.id)) playVoice(saved.id, saved);
+    el.sidebar.scrollTop = Number(saved.sidebar) || 0;
+    const anchor = saved.anchor && [...el.grid.children].find(card => card.dataset.id === saved.anchor);
+    const restoreScroll = () => {
+      const y = anchor && Number.isFinite(saved.top)
+        ? window.scrollY + anchor.getBoundingClientRect().top - saved.top : Number(saved.y) || 0;
+      window.scrollTo(0, y);
+    };
+    restoreScroll();
+    const seq = requestId;
+    requestAnimationFrame(() => {
+      if (seq === requestId) restoreScroll();
+    });
+  }
+
   async function init() {
+    history.scrollRestoration = "manual";
     bindPlayer();
     bindControls();
     const shared = location.hash.slice(1);
-    if (shared) await selectCatalog("offline", null);
-    else await selectCatalog("all", "vi");
-    if (!paged() && shared && findVoice(shared)) playVoice(shared);
+    const saved = readView();
+    const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+    window.addEventListener("pagehide", saveView);
+    window.addEventListener("scroll", scheduleSave, { passive: true });
+    el.sidebar.addEventListener("scroll", scheduleSave, { passive: true });
+    for (const event of ["timeupdate", "play", "pause", "volumechange", "ratechange", "seeked"])
+      el.audio.addEventListener(event, scheduleSave);
+    document.addEventListener("click", scheduleSave);
+    el.search.addEventListener("input", scheduleSave);
+    if (saved && (!shared || shared === saved.id)) {
+      const code = typeof saved.language === "string" && /^[a-z]{2,3}$/.test(saved.language)
+        ? saved.language : saved.source === "offline" ? null : "vi";
+      await selectCatalog(saved.source, code, { ...saved, playing: reload && saved.playing });
+    } else if (shared) {
+      await selectCatalog("offline", null);
+      if (findVoice(shared)) {
+        const index = state.visible.indexOf(findVoice(shared));
+        while (el.grid.childElementCount <= index) appendBatch();
+        playVoice(shared);
+      }
+    } else await selectCatalog("all", "vi");
   }
 
   init();
