@@ -146,7 +146,28 @@
     return counts;
   }
 
+  let facetTop = null;
+  function rememberFacets() {
+    if (el.facets.clientHeight && el.facets.childElementCount) facetTop = el.facets.scrollTop;
+  }
+
+  function restoreFacets() {
+    if (!el.facets.clientHeight) return;
+    if (facetTop !== null) el.facets.scrollTop = facetTop;
+    else {
+      const selected = el.facets.querySelector('[aria-pressed="true"]');
+      if (selected) {
+        const panel = el.facets.getBoundingClientRect();
+        const item = selected.getBoundingClientRect();
+        if (item.top < panel.top || item.bottom > panel.bottom)
+          el.facets.scrollTop += item.top - panel.top - (panel.height - item.height) / 2;
+      }
+    }
+    rememberFacets();
+  }
+
   const closeSidebar = () => {
+    rememberFacets();
     el.sidebar.classList.remove("is-open");
     el.menuToggle.setAttribute("aria-expanded", "false");
   };
@@ -163,6 +184,7 @@
       button.setAttribute("aria-pressed", String(state.filters[key] === value));
       button.innerHTML = `<span>${escapeHtml(label)}</span><span class="count">${count}</span>`;
       button.addEventListener("click", () => {
+        rememberFacets();
         if (includesCloud()) {
           closeSidebar();
           if (value !== state.filters.language) selectCatalog(source, value);
@@ -197,6 +219,7 @@
     }
     const counts = [...totals].sort(([a], [b]) => languageName(a).localeCompare(languageName(b), "vi"));
     el.facets.replaceChildren(buildFacet("Ngôn ngữ", "language", counts));
+    restoreFacets();
   }
 
   /* ---------- danh sách giọng ---------- */
@@ -468,7 +491,9 @@
     });
 
     el.menuToggle.addEventListener("click", () => {
+      rememberFacets();
       const isOpen = el.sidebar.classList.toggle("is-open");
+      if (isOpen) restoreFacets();
       el.menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
@@ -517,6 +542,8 @@
 
   async function selectCatalog(next, code, saved = null) {
     const seq = ++requestId;
+    rememberFacets();
+    if (saved || next !== source) facetTop = Number.isFinite(saved?.facetTop) ? saved.facetTop : null;
     if (state.currentId) el.closePlayer.click();
     window.scrollTo(0, 0);
     source = next;
@@ -533,6 +560,7 @@
     info.textContent = "";
     el.grid.replaceChildren();
     el.facets.replaceChildren();
+    if (!saved) storeView({source, language: code, facetTop, volume: el.audio.volume, speed: state.speedIndex});
     el.resultCount.textContent = "";
     more.hidden = el.empty.hidden = true;
     status.hidden = false;
@@ -618,13 +646,19 @@
     if (el.search.disabled || !state.voices.length) return;
     const rect = el.grid.getBoundingClientRect();
     const anchor = document.elementFromPoint(rect.left + 30, Math.round(innerHeight / 2))?.closest(".card");
-    const view = JSON.stringify({
+    rememberFacets();
+    storeView({
       anchor: anchor?.dataset.id, top: anchor?.getBoundingClientRect().top,
       source, language: state.filters.language, query: el.search.value, sort: state.sort,
-      shown: el.grid.childElementCount, y: window.scrollY, sidebar: el.sidebar.scrollTop,
+      shown: el.grid.childElementCount, y: window.scrollY, facetTop,
+      menuOpen: el.sidebar.classList.contains("is-open"),
       id: state.currentId, time: el.audio.currentTime, playing: !el.audio.paused && !el.audio.ended,
       volume: el.audio.volume, speed: state.speedIndex,
     });
+  }
+
+  function storeView(snapshot) {
+    const view = JSON.stringify(snapshot);
     try { sessionStorage.setItem(VIEW_KEY, view); } catch {}
     try { localStorage.setItem(VIEW_KEY, view); } catch {}
   }
@@ -643,7 +677,12 @@
       el.volume.value = String(el.audio.volume);
     }
     if (saved.id && findVoice(saved.id)) playVoice(saved.id, saved);
-    el.sidebar.scrollTop = Number(saved.sidebar) || 0;
+    if (saved.menuOpen && matchMedia("(max-width: 900px)").matches) {
+      el.sidebar.classList.add("is-open");
+      el.menuToggle.setAttribute("aria-expanded", "true");
+    }
+    facetTop = Number.isFinite(saved.facetTop) ? saved.facetTop : null;
+    restoreFacets();
     const anchor = saved.anchor && [...el.grid.children].find(card => card.dataset.id === saved.anchor);
     const restoreScroll = () => {
       const y = anchor && Number.isFinite(saved.top)
@@ -666,7 +705,10 @@
     const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
     window.addEventListener("pagehide", saveView);
     window.addEventListener("scroll", scheduleSave, { passive: true });
-    el.sidebar.addEventListener("scroll", scheduleSave, { passive: true });
+    el.facets.addEventListener("scroll", () => {
+      rememberFacets();
+      scheduleSave();
+    }, { passive: true });
     for (const event of ["timeupdate", "play", "pause", "volumechange", "ratechange", "seeked"])
       el.audio.addEventListener(event, scheduleSave);
     document.addEventListener("click", scheduleSave);
