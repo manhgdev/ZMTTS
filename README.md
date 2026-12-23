@@ -285,3 +285,56 @@ Ghép `audio` với `https://raw.githubusercontent.com/manhgdev/ZMTTS/main/` đ�
 - `script` là lời thoại xem trước, có thể trống hoặc rút gọn. Kiểm tra với audio trước khi dùng cho engine cần bản chép lời chính xác.
 - Trong file chi tiết, mọi giọng có cùng bộ trường. Dùng `source === "saydi"` để lấy riêng giọng Saydi. Trường không có thông tin mang giá trị `null`.
 - Chạy `python3 tools/import_saydi_voices.py` để cập nhật Saydi hoặc thêm `--use-cache` để dùng lại `.cache/saydi_voices.json`. Cache chỉ lưu trên máy, không cần đưa lên GitHub. Cả hai công cụ cập nhật đồng thời danh sách rút gọn, các file chi tiết và số lượng từng ngôn ngữ. Khi phát hành, đưa toàn bộ `data/` và `assets/app.js` lên cùng phiên bản.
+
+## Danh mục ElevenLabs
+
+Chọn **ElevenLabs** để tra cứu giọng cloud. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và hiển thị 48 giọng mỗi trang. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
+
+Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Nút nghe thử chỉ xuất hiện khi có URL nghe thử. Danh mục này không làm tăng số giọng clone offline. Muốn thêm vào kho offline cần có bản thu, lời thoại khớp và quyền clone, phân phối lại phù hợp.
+
+### Đọc dữ liệu
+
+| Tệp | Nội dung |
+|---|---|
+| `data/elevenlabs/voices.json` | Tổng số ID duy nhất, bản ghi, ngôn ngữ và bản ghi có URL nghe thử |
+| `data/elevenlabs/languages.json` | Mảng `code`, `name`, `count` để tạo bộ lọc |
+| `data/elevenlabs/voices/vi.json` | Đối tượng có mảng `voices` tiếng Việt. Thay `vi` bằng mã lấy từ danh sách ngôn ngữ |
+
+```json
+{
+  "id": "elevenlabs--wTJvwlFAK7sKSnLggHpF",
+  "name": "Bin - Playful, Friendly & Expressive",
+  "language": "vi",
+  "source": "elevenlabs",
+  "providerId": "wTJvwlFAK7sKSnLggHpF",
+  "audio": null,
+  "duration": null,
+  "script": null,
+  "gender": null,
+  "accent": null,
+  "category": null,
+  "description": null
+}
+```
+
+Dùng cặp `providerId` và `language` làm khóa khi ghép nhiều file. Cùng một ID có thể có tên khác nhau tùy ngôn ngữ. Giá trị chưa biết là `null`. Trường `audio` dùng URL HTTPS của bản nghe thử trực tuyến, còn `duration` tính bằng giây.
+
+### Nhập và cập nhật
+
+Dùng Python 3.10 trở lên. Mỗi file nguồn `<mã>.json` chứa mảng các đối tượng có `id` và `name`. Chạy từ thư mục gốc ZMTTS với bộ cache đầy đủ.
+
+```sh
+python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache
+python3 -m unittest tools.test_voice_catalog tools.test_elevenlabs
+```
+
+Lệnh nhập chỉ đọc cache và giữ metadata đã có theo từng cặp ID và ngôn ngữ. Nếu cache thiếu một ngôn ngữ đã có, công cụ dừng trước khi ghi. Dùng `--output` trỏ tới một thư mục trống riêng khi thử dữ liệu con. Bản ghi trùng hệt trong một ngôn ngữ được gộp. Hai tên khác nhau cho cùng ID trong cùng ngôn ngữ sẽ báo lỗi để kiểm tra nguồn.
+
+Nếu có quyền truy cập [API danh mục ElevenLabs](https://elevenlabs.io/docs/api-reference/voices/voice-library/get-shared), đặt `ELEVENLABS_API_KEY` trong môi trường của công cụ nhập và chạy một trong hai lệnh sau. Không đưa khóa vào website hoặc JSON.
+
+```sh
+python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache --sync vi en
+python3 tools/import_elevenlabs.py ../voiel-hcap-tts-api/voices_cache --sync all
+```
+
+Công cụ phân trang, chỉ bổ sung metadata cho ID có sẵn và chọn URL nghe thử khớp ngôn ngữ. Nếu API báo lỗi, quá trình dừng trước khi ghi danh mục. Website không gọi API bằng khóa và không tự tạo audio tính phí.
