@@ -12,6 +12,11 @@ import sys
 import unicodedata
 from pathlib import Path
 
+if __package__:
+    from .voice_catalog import LANG_MAP, read_catalog, write_catalog
+else:
+    from voice_catalog import LANG_MAP, read_catalog, write_catalog
+
 # Console Windows mặc định cp1252, không in nổi tên giọng có dấu — script chết ngay
 # dòng in đầu tiên dù mọi thứ khác đều đúng.
 if hasattr(sys.stdout, "reconfigure"):
@@ -21,6 +26,8 @@ HERE = Path(__file__).resolve().parent.parent
 VOICES_DIR = HERE.parent / "voices"
 AUDIO_OUT = HERE / "audio"
 DATA_OUT = HERE / "data" / "voices.json"
+
+LANG_CODES = {label: code for code, label in LANG_MAP.items()}
 
 MP3_BITRATE = "64k"
 SCRIPT_PREVIEW_CHARS = 400
@@ -66,6 +73,8 @@ def read_script(txt_path: Path) -> str:
 
 
 def build_voice_entry(lang_dir: Path, voice_dir: Path) -> dict | None:
+    if lang_dir.name not in LANG_CODES:
+        raise ValueError(f"Ngôn ngữ chưa có trong data/languages.json: {lang_dir.name!r}")
     name = voice_dir.name
     wav_path = voice_dir / f"{name}.wav"
     if not wav_path.exists():
@@ -80,7 +89,8 @@ def build_voice_entry(lang_dir: Path, voice_dir: Path) -> dict | None:
     return {
         "id": slug,
         "name": name,
-        "language": lang_dir.name,
+        "language": LANG_CODES[lang_dir.name],
+        "source": "zmtts",
         "audio": f"audio/{slug}.mp3",
         "duration": probe_duration(mp3_path),
         "sizeKb": round(mp3_path.stat().st_size / 1024),
@@ -110,10 +120,11 @@ def main() -> int:
                 voices.append(entry)
                 print(f"  + {entry['name']:<32} {entry['duration']}s  {entry['sizeKb']}KB")
 
-    DATA_OUT.write_text(
-        json.dumps({"voices": voices}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    # Chỉ tạo lại giọng thư mục, giữ các nguồn khác trong cùng danh sách.
+    if DATA_OUT.exists():
+        existing = read_catalog(DATA_OUT)
+        voices.extend(v for v in existing if v.get("source") in {"saydi", "zmai"})
+    write_catalog(DATA_OUT, voices)
     total_mb = sum(v["sizeKb"] for v in voices) / 1024
     print(f"\nXong: {len(voices)} giong, tong audio {total_mb:.1f} MB -> {DATA_OUT}")
     return 0

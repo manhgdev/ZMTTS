@@ -22,13 +22,18 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+if __package__:
+    from .voice_catalog import LANG_MAP, read_catalog, write_catalog
+else:
+    from voice_catalog import LANG_MAP, read_catalog, write_catalog
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = Path(__file__).resolve().parent.parent
 AUDIO_OUT = HERE / "audio"
 DATA_OUT = HERE / "data" / "voices.json"
-RAW_OUT = HERE / "data" / "saydi_samples.json"
+RAW_OUT = HERE / ".cache" / "saydi_voices.json"
 
 SAYDI_BASE = "https://voice.saydi.ai"
 SAMPLES_URL = f"{SAYDI_BASE}/api/samples"
@@ -39,38 +44,6 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-LANG_MAP = {
-    "vi": "Tiếng Việt",
-    "en": "Tiếng Anh",
-    "zh": "Tiếng Trung",
-    "ja": "Tiếng Nhật",
-    "hi": "Tiếng Ấn Độ",
-    "pt": "Tiếng Bồ Đào Nha",
-    "es": "Tiếng Tây Ban Nha",
-    "it": "Tiếng Ý",
-    "fr": "Tiếng Pháp",
-    "de": "Tiếng Đức",
-    "pl": "Tiếng Ba Lan",
-    "ar": "Tiếng Ả Rập",
-    "fil": "Tiếng Philippines",
-    "ko": "Tiếng Hàn",
-    "ro": "Tiếng Romania",
-    "tr": "Tiếng Thổ Nhĩ Kỳ",
-    "nl": "Tiếng Hà Lan",
-    "id": "Tiếng Indonesia",
-    "ru": "Tiếng Nga",
-    "cs": "Tiếng Séc",
-    "ta": "Tiếng Tamil",
-    "uk": "Tiếng Ukraina",
-    "sv": "Tiếng Thụy Điển",
-    "ms": "Tiếng Mã Lai",
-    "el": "Tiếng Hy Lạp",
-    "fi": "Tiếng Phần Lan",
-    "hr": "Tiếng Croatia",
-    "la": "Tiếng Latin",
-    "hu": "Tiếng Hungary",
-    "da": "Tiếng Đan Mạch",
-}
 
 
 def strip_accents(text: str) -> str:
@@ -161,6 +134,10 @@ def fetch_samples(use_cache: bool) -> list[dict]:
         return json.loads(RAW_OUT.read_text(encoding="utf-8"))
     raw_bytes = http_get_bytes(SAMPLES_URL, timeout=60)
     samples = json.loads(raw_bytes.decode("utf-8"))
+    if not samples:
+        raise ValueError("Saydi trả về danh sách trống")
+    for sample in samples:
+        sample.pop("languages", None)
     RAW_OUT.parent.mkdir(parents=True, exist_ok=True)
     RAW_OUT.write_text(
         json.dumps(samples, ensure_ascii=False, indent=2),
@@ -169,16 +146,28 @@ def fetch_samples(use_cache: bool) -> list[dict]:
     return samples
 
 
-def map_language(sample: dict) -> str:
+def language_code(sample: dict) -> str:
     code = (sample.get("language") or "").strip().lower()
-    if code in LANG_MAP:
-        return LANG_MAP[code]
-    return f"Khác ({code})" if code else "Khác"
+    if code not in LANG_MAP:
+        raise ValueError(f"Mã ngôn ngữ chưa có trong data/languages.json: {code!r}")
+    return code
+
+
+def voice_metadata(sample: dict) -> dict:
+    return {
+        "gender": sample.get("gender") or None,
+        "age": sample.get("age") or None,
+        "accent": sample.get("accent") or None,
+        "locale": sample.get("locale") or None,
+        "category": sample.get("category") or None,
+        "useCase": sample.get("use_case") or None,
+        "description": sample.get("description") or None,
+    }
 
 
 def process_one(sample: dict, slug: str, force: bool) -> tuple[dict | None, str | None]:
     mp3_path = AUDIO_OUT / f"{slug}.mp3"
-    lang_label = map_language(sample)
+    code = language_code(sample)
     display_name = (
         (sample.get("display_name") or "").strip()
         or (sample.get("voice_id") or "").strip()
@@ -212,7 +201,8 @@ def process_one(sample: dict, slug: str, force: bool) -> tuple[dict | None, str 
         entry = {
             "id": slug,
             "name": display_name,
-            "language": lang_label,
+            "language": code,
+            **voice_metadata(sample),
             "audio": f"audio/{slug}.mp3",
             "duration": duration,
             "sizeKb": size_kb,
@@ -229,7 +219,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Import SaydiVoice catalog into ZMTTS.")
     parser.add_argument("--workers", type=int, default=16, help="Số luồng tải song song (mặc định: 16)")
     parser.add_argument("--force", action="store_true", help="Tải lại toàn bộ audio kể cả file đã tồn tại")
-    parser.add_argument("--use-cache", action="store_true", help="Dùng lại data/saydi_samples.json thay vì gọi API")
+    parser.add_argument("--use-cache", action="store_true", help="Dùng lại .cache/saydi_voices.json thay vì gọi API")
     args = parser.parse_args()
 
     AUDIO_OUT.mkdir(parents=True, exist_ok=True)
@@ -243,7 +233,7 @@ def main() -> int:
     tasks: list[tuple[dict, str]] = []
     used_slugs: set[str] = set()
     for sample in samples:
-        lang_label = map_language(sample)
+        lang_label = LANG_MAP[language_code(sample)]
         raw_key = sample.get("voice_id") or sample.get("name") or "voice"
         base_slug = f"{slugify(lang_label)}--saydi-{slugify(raw_key)}"
         slug = base_slug
@@ -274,22 +264,26 @@ def main() -> int:
             if done % 100 == 0 or done == total:
                 print(f"  Tiến độ: {done}/{total} (thành công: {len(imported)}, lỗi: {len(errors)})")
 
-    imported.sort(key=lambda v: (v["language"], v["name"].lower(), v["id"]))
+    if not imported:
+        raise ValueError("Không có giọng Saydi để cập nhật")
+    if errors:
+        print(f"Có {len(errors)} giọng lỗi:")
+        for e in errors[:20]:
+            print(f"  - {e}")
+        return 1
+
+    imported.sort(key=lambda v: (LANG_MAP[v["language"]], v["name"].lower(), v["id"]))
 
     # Giữ nguyên các giọng ZMTTS gốc (không phải saydi) và merge giọng Saydi vào
     existing_voices: list[dict] = []
     if DATA_OUT.exists():
-        old_data = json.loads(DATA_OUT.read_text(encoding="utf-8"))
         existing_voices = [
-            v for v in old_data.get("voices", [])
+            v for v in read_catalog(DATA_OUT)
             if v.get("source") != "saydi" and "--saydi-" not in v.get("id", "")
         ]
 
     merged = existing_voices + imported
-    DATA_OUT.write_text(
-        json.dumps({"voices": merged}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    write_catalog(DATA_OUT, merged)
 
     saydi_mb = sum(v["sizeKb"] for v in imported) / 1024
     total_mb = sum(v["sizeKb"] for v in merged) / 1024
@@ -297,11 +291,6 @@ def main() -> int:
         f"\nHoàn tất: {len(existing_voices)} giọng gốc + {len(imported)} giọng Saydi = "
         f"{len(merged)} giọng ({saydi_mb:.1f} MB mới, tổng {total_mb:.1f} MB) -> {DATA_OUT}"
     )
-    if errors:
-        print(f"Có {len(errors)} giọng lỗi:")
-        for e in errors[:20]:
-            print(f"  - {e}")
-        return 1
     return 0
 
 

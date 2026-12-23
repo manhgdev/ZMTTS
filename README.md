@@ -245,7 +245,9 @@ Thư mục web trong repo này là trang tĩnh chạy trên GitHub Pages.
 index.html               trang chính
 assets/style.css         giao diện
 assets/app.js            lọc, tìm kiếm, trình phát
-data/voices.json         danh sách giọng (sinh tự động, sửa tay được)
+data/languages.json      mã, tên và số giọng từng ngôn ngữ
+data/voices.json         danh sách rút gọn cho tìm kiếm toàn kho
+data/voices/<mã>.json    thông tin đầy đủ từng ngôn ngữ
 audio/*.mp3              file nghe thử (mono 64 kbps, ~18 MB tổng)
 tools/build_manifest.py  script sinh lại audio + voices.json
 ```
@@ -264,3 +266,22 @@ Chạy thử ở máy: `python -m http.server 8000` rồi mở `http://localhost
 (đừng mở thẳng `index.html` bằng `file://` — trình duyệt sẽ chặn đọc `voices.json`).
 
 > Các file model `.onnx` (~63 MB/giọng, tổng ~3 GB) **không** nằm trong repo này.
+
+
+### Mã ngôn ngữ trong kho giọng
+
+Trường `language` trong `data/voices.json` lưu mã ngôn ngữ của mẫu âm thanh, ví dụ `vi`, `en`, `zh` hoặc `fil`. Ứng dụng đọc kho giọng cần lọc theo mã và tra tên tiếng Việt bằng `catalog.languageNames[voice.language]` trong cùng file. Website hiển thị mã nếu thiếu tên.
+
+Khi thêm ngôn ngữ, khai báo mã và tên tiếng Việt duy nhất trong `data/languages.json` trước khi tạo kho. Tên phải khớp tên thư mục nguồn. Công cụ nhập Saydi dùng tên này để tạo ID và đường dẫn MP3, vì vậy hãy giữ nguyên các tên đã dùng.
+
+### Dùng kho giọng trong ZM AI Tool và ZM AI Beta
+
+Đọc `data/languages.json` nếu chỉ cần danh sách ngôn ngữ. Khi đã biết mã, tải trực tiếp `data/voices/<mã>.json` (ví dụ `data/voices/vi.json`) để lấy mảng `voices` đầy đủ. Màn hình tìm kiếm toàn kho dùng [danh sách rút gọn](https://raw.githubusercontent.com/manhgdev/ZMTTS/main/data/voices.json), chỉ tải chi tiết theo mã khi cần kịch bản. Không ghép hai danh sách vì chúng dùng chung ID.
+
+Ghép `audio` với `https://raw.githubusercontent.com/manhgdev/ZMTTS/main/` để nghe hoặc tải mẫu. Dùng `id` làm khóa lưu giọng.
+
+- `language` là mã chính dùng để lọc. Engine quyết định ngôn ngữ tổng hợp được hỗ trợ.
+- `source` là `zmtts`, `zmai` hoặc `saydi`. Giọng Saydi có thêm `saydiId`, `gender`, `age`, `accent`, `locale`, `category`, `useCase` và `description`. Các trường thiếu hoặc null nghĩa là chưa rõ.
+- `script` là lời thoại xem trước, có thể trống hoặc rút gọn. Kiểm tra với audio trước khi dùng cho engine cần bản chép lời chính xác.
+- Trong file chi tiết, mọi giọng có cùng bộ trường. Dùng `source === "saydi"` để lấy riêng giọng Saydi. Trường không có thông tin mang giá trị `null`.
+- Chạy `python3 tools/import_saydi_voices.py` để cập nhật Saydi hoặc thêm `--use-cache` để dùng lại `.cache/saydi_voices.json`. Cache chỉ lưu trên máy, không cần đưa lên GitHub. Cả hai công cụ cập nhật đồng thời danh sách rút gọn, các file chi tiết và số lượng từng ngôn ngữ. Khi phát hành, đưa toàn bộ `data/` và `assets/app.js` lên cùng phiên bản.

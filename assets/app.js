@@ -1,8 +1,29 @@
-/* ZMTTS — thư viện nghe thử giọng đọc AI. Toàn bộ dữ liệu nạp từ data/voices.json */
+/* ZMTTS — thư viện nghe thử giọng đọc AI. Dữ liệu giọng và tên ngôn ngữ trong data/ */
 (() => {
   "use strict";
 
+  let languages = {};
+  const languageName = (code) => languages[code] || code;
   const DATA_URL = "data/voices.json";
+  const details = new Map();
+
+  function loadDetails(code) {
+    if (!details.has(code)) {
+      const request = fetch(`data/voices/${code}.json`)
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then(({ voices }) => new Map(voices.map((voice) => [voice.id, voice])))
+        .catch((error) => {
+          details.delete(code);
+          throw error;
+        });
+      details.set(code, request);
+    }
+    return details.get(code);
+  }
+
   const SPEEDS = [0.75, 1, 1.25, 1.5];
   const ICON_PLAY = "▶";
   const ICON_PAUSE = "❚❚";
@@ -122,13 +143,13 @@
 
     section.appendChild(makeButton(null, "Tất cả", state.voices.length));
     entries.forEach(([value, count]) => {
-      section.appendChild(makeButton(value, value, count));
+      section.appendChild(makeButton(value, languageName(value), count));
     });
     return section;
   }
 
   function sortedCounts(key) {
-    return [...countBy(key)].sort((a, b) => String(a[0]).localeCompare(String(b[0]), "vi"));
+    return [...countBy(key)].sort((a, b) => languageName(a[0]).localeCompare(languageName(b[0]), "vi"));
   }
 
   function renderFacets() {
@@ -152,20 +173,32 @@
         <button class="card-play" type="button" aria-label="Nghe thử ${name}">${isPlaying ? ICON_PAUSE : ICON_PLAY}</button>
         <div class="card-title">
           <h3>${name}</h3>
-          <div class="sub">${escapeHtml(voice.language)} · ${formatTime(voice.duration)}</div>
+          <div class="sub">${escapeHtml(languageName(voice.language))} · ${formatTime(voice.duration)}</div>
         </div>
       </div>
-      ${voice.script ? `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
-      <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script)}</p>` : ""}
+      ${(voice.script || (voice.script == null && voice.hasScript !== false)) ? `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
+      <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>` : ""}
     `;
 
     card.querySelector(".card-play").addEventListener("click", () => playVoice(voice.id));
 
     const scriptToggle = card.querySelector(".script-toggle");
     if (scriptToggle) {
-      scriptToggle.addEventListener("click", () => {
+      scriptToggle.addEventListener("click", async () => {
         const script = card.querySelector(".script");
         const willShow = script.hidden;
+        if (willShow && !script.textContent) {
+          scriptToggle.disabled = true;
+          try {
+            const rows = await loadDetails(voice.language);
+            script.textContent = rows.get(voice.id)?.script || "";
+          } catch {
+            scriptToggle.textContent = "Thử tải lại kịch bản";
+            return;
+          } finally {
+            scriptToggle.disabled = false;
+          }
+        }
         script.hidden = !willShow;
         scriptToggle.setAttribute("aria-expanded", String(willShow));
         scriptToggle.textContent = willShow ? "Ẩn kịch bản" : "Xem kịch bản demo";
@@ -211,7 +244,7 @@
     el.player.hidden = false;
     document.body.classList.add("has-player");
     el.playerName.textContent = voice.name;
-    el.playerMeta.textContent = voice.language;
+    el.playerMeta.textContent = languageName(voice.language);
     el.timeTotal.textContent = formatTime(voice.duration);
     history.replaceState(null, "", `#${id}`);
     refreshPlayButtons();
@@ -358,7 +391,9 @@
     try {
       const response = await fetch(DATA_URL);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      state.voices = (await response.json()).voices || [];
+      const catalog = await response.json();
+      languages = catalog.languageNames || {};
+      state.voices = catalog.voices || [];
     } catch (error) {
       el.empty.hidden = false;
       el.empty.textContent = `Không tải được danh sách giọng (${error.message}). Hãy mở trang qua máy chủ web, không mở trực tiếp file.`;
