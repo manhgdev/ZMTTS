@@ -11,7 +11,8 @@
   const status = document.getElementById("catalog-status");
   const pages = document.getElementById("pages");
   let offline, cloud, requestId = 0;
-  let isCloud = false;
+  let source = "all";
+  const paged = () => source !== "offline";
   let page = 1;
 
   async function json(url) {
@@ -147,9 +148,9 @@
       button.setAttribute("aria-pressed", String(state.filters[key] === value));
       button.innerHTML = `<span>${escapeHtml(label)}</span><span class="count">${count}</span>`;
       button.addEventListener("click", () => {
-        if (isCloud) {
+        if (paged()) {
           closeSidebar();
-          if (value !== state.filters.language) selectCatalog(true, value);
+          if (value !== state.filters.language) selectCatalog(source, value);
           return;
         }
         state.filters[key] = state.filters[key] === value ? null : value;
@@ -160,21 +161,25 @@
       return button;
     };
 
-    if (!isCloud) section.appendChild(makeButton(null, "Tất cả", state.voices.length));
+    if (!paged()) section.appendChild(makeButton(null, "Tất cả", state.voices.length));
     entries.forEach(([value, count]) => {
       section.appendChild(makeButton(value, languageName(value), count));
     });
     return section;
   }
 
-  function sortedCounts(key) {
-    return [...countBy(key)].sort((a, b) => languageName(a[0]).localeCompare(languageName(b[0]), "vi"));
-  }
-
   function renderFacets() {
-    const counts = isCloud
-      ? (cloud?.labels || []).map(({ code, count }) => [code, count])
-      : sortedCounts("language");
+    const totals = countBy("language");
+    if (paged()) {
+      totals.clear();
+      if (source === "all") {
+        for (const { language } of offline.voices)
+          totals.set(language, (totals.get(language) || 0) + 1);
+      }
+      for (const { code, count } of cloud.labels)
+        totals.set(code, (totals.get(code) || 0) + count);
+    }
+    const counts = [...totals].sort(([a], [b]) => languageName(a).localeCompare(languageName(b), "vi"));
     el.facets.replaceChildren(buildFacet("Ngôn ngữ", "language", counts));
   }
 
@@ -186,7 +191,7 @@
     card.className = `card${isActive ? " is-active" : ""}`;
     card.dataset.id = voice.id;
 
-    if (isCloud) {
+    if (voice.source === "elevenlabs") {
       const info = [languageName(voice.language), voice.gender, voice.accent, voice.category,
         voice.audio ? "Có bản nghe thử" : "Chưa có bản nghe thử"].filter(Boolean);
       card.innerHTML = `
@@ -279,10 +284,10 @@
 
   function renderPage() {
     const start = (page - 1) * PAGE_SIZE;
-    const rows = isCloud ? state.visible.slice(start, start + PAGE_SIZE) : state.visible;
+    const rows = paged() ? state.visible.slice(start, start + PAGE_SIZE) : state.visible;
     el.grid.replaceChildren(...rows.map(createCard));
     const total = Math.ceil(state.visible.length / PAGE_SIZE);
-    pages.hidden = !isCloud || total <= 1;
+    pages.hidden = !paged() || total <= 1;
     document.getElementById("page-number").textContent = `Trang ${page} / ${total}`;
     document.getElementById("page-prev").disabled = page <= 1;
     document.getElementById("page-next").disabled = page >= total;
@@ -322,12 +327,12 @@
     el.playerName.textContent = voice.name;
     el.playerMeta.textContent = languageName(voice.language);
     el.timeTotal.textContent = formatTime(voice.duration);
-    if (!isCloud) history.replaceState(null, "", `#${id}`);
+    if (!voice.providerId) history.replaceState(null, "", `#${id}`);
     refreshPlayButtons();
   }
 
   function step(offset) {
-    if (isCloud) {
+    if (paged()) {
       const playable = state.visible.filter(v => v.audio);
       if (!playable.length) return;
       const current = playable.findIndex(v => v.id === state.currentId);
@@ -405,8 +410,11 @@
   function bindControls() {
     for (const button of sources) {
       button.onclick = () => {
-        const next = button.dataset.source === "elevenlabs";
-        if (next !== isCloud) selectCatalog(next, next ? "vi" : null);
+        const next = button.dataset.source;
+        if (next === source) return;
+        const code = state.filters.language;
+        selectCatalog(next, next === "offline" ? null :
+          (next === "all" || cloud?.labels.some(item => item.code === code)) && code ? code : "vi");
       };
     }
     for (const [id, offset] of [["page-prev", -1], ["page-next", 1]]) {
@@ -432,9 +440,9 @@
     });
 
     el.resetFilters.addEventListener("click", () => {
-      if (isCloud) {
+      if (paged()) {
         closeSidebar();
-        selectCatalog(true, "vi");
+        selectCatalog(source, "vi");
         return;
       }
       state.filters = { query: "", language: null };
@@ -495,17 +503,17 @@
   async function selectCatalog(next, code) {
     const seq = ++requestId;
     if (state.currentId) el.closePlayer.click();
-    if (next !== isCloud) window.scrollTo(0, 0);
-    isCloud = next;
-    sources.forEach(b => b.setAttribute("aria-pressed", String((b.dataset.source === "elevenlabs") === next)));
+    if (next !== source) window.scrollTo(0, 0);
+    source = next;
+    sources.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.source === next)));
     state.filters = { query: "", language: code };
     state.voices = [];
     state.visible = [];
     state.sort = el.sort.value = "name";
     el.search.value = "";
-    el.search.placeholder = next ? "Tìm tên, ID…" : "Tìm giọng theo tên… (nhấn /)";
+    el.search.placeholder = paged() ? "Tìm tên, ID…" : "Tìm giọng theo tên… (nhấn /)";
     el.search.disabled = true;
-    document.getElementById("sorting").hidden = next;
+    document.getElementById("sorting").hidden = paged();
     const info = document.getElementById("catalog-info");
     info.textContent = "";
     el.grid.replaceChildren();
@@ -515,25 +523,25 @@
     status.hidden = false;
     status.textContent = "Đang tải danh sách giọng…";
     try {
-      if (next) {
-        if (!cloud) {
-          const [summary, labels] = await Promise.all([
-            json("data/elevenlabs/voices.json"), json("data/elevenlabs/languages.json"),
-          ]);
-          cloud = { summary, labels };
-        }
+      offline ??= await json(DATA_URL);
+      if (seq !== requestId) return;
+      languages = offline.languageNames || {};
+      const local = offline.voices.filter(v => !code || v.language === code)
+        .map(v => ({ ...v, engine: "zmai", source: "offline" }));
+      state.voices = next === "elevenlabs" ? [] : local;
+      if (paged()) {
+        cloud ??= { labels: await json("data/elevenlabs/languages.json") };
         if (seq !== requestId) return;
-        languages = Object.fromEntries(cloud.labels.map(item => [item.code, item.name]));
-        info.textContent = cloud.summary.uniqueCount.toLocaleString("vi-VN") + " ID · " + cloud.labels.length + " ngôn ngữ";
+        const labels = Object.fromEntries(cloud.labels.map(item => [item.code, item.name]));
+        languages = next === "all" ? { ...labels, ...languages } : labels;
         renderFacets();
-        const data = await json("data/elevenlabs/voices/" + encodeURIComponent(code) + ".json");
-        if (seq !== requestId) return;
-        state.voices = data.voices;
+        if (labels[code]) {
+          const data = await json("data/elevenlabs/voices/" + encodeURIComponent(code) + ".json");
+          if (seq !== requestId) return;
+          state.voices.push(...data.voices.map(v => ({ ...v, engine: "zmai" })));
+        }
+        info.textContent = languageName(code);
       } else {
-        offline ??= await json(DATA_URL);
-        if (seq !== requestId) return;
-        languages = offline.languageNames || {};
-        state.voices = offline.voices;
         renderFacets();
       }
       document.getElementById("subtitle").textContent =
@@ -543,7 +551,11 @@
       renderGrid();
     } catch (error) {
       if (seq !== requestId) return;
-      status.textContent = "Không tải được danh sách giọng. ";
+      if (next === "all" && state.voices.length) {
+        el.search.disabled = false;
+        renderGrid();
+      }
+      status.textContent = state.voices.length ? "Chỉ tải được giọng offline. " : "Không tải được danh sách giọng. ";
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "chip-btn";
@@ -556,9 +568,10 @@
   async function init() {
     bindPlayer();
     bindControls();
-    await selectCatalog(false, null);
-    const shared = decodeURIComponent(location.hash.slice(1));
-    if (!isCloud && shared && findVoice(shared)) playVoice(shared);
+    const shared = location.hash.slice(1);
+    if (shared) await selectCatalog("offline", null);
+    else await selectCatalog("all", "vi");
+    if (!paged() && shared && findVoice(shared)) playVoice(shared);
   }
 
   init();

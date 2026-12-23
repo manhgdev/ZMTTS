@@ -288,7 +288,7 @@ Ghép `audio` với `https://raw.githubusercontent.com/manhgdev/ZMTTS/main/` đ�
 
 ## Danh mục ElevenLabs
 
-Chọn **ElevenLabs** để tra cứu giọng cloud. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và hiển thị 48 giọng mỗi trang. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
+Web hiển thị chung một mục **zmAI**. Mặc định **Tất cả** gộp 138 giọng offline và 1.031 giọng cloud tiếng Việt. Chọn **Offline** hoặc **Cloud** để lọc nguồn. Khi đọc dữ liệu, web gắn `engine: "zmai"` và giữ `source` để phân biệt cách sử dụng. Các tệp JSON gốc vẫn tách riêng. Trang mở tiếng Việt trước, tải từng ngôn ngữ khi chọn, tìm theo tên hoặc ID trong ngôn ngữ đang xem và hiển thị 48 giọng mỗi trang. Nút **Sao chép ID** trả về ID gốc dùng với ElevenLabs. Mã ngôn ngữ biểu thị nhóm trong cache, không xác nhận giọng bản ngữ hay giọng còn khả dụng.
 
 Bản nhập đầu tiên có 8.158 ID duy nhất, 13.802 cặp giọng và ngôn ngữ trên 55 ngôn ngữ, gồm 1.031 bản ghi tiếng Việt. Nguồn chỉ có ID và tên. Nút nghe thử chỉ xuất hiện khi có URL nghe thử. Danh mục này không làm tăng số giọng clone offline. Muốn thêm vào kho offline cần có bản thu, lời thoại khớp và quyền clone, phân phối lại phù hợp.
 
