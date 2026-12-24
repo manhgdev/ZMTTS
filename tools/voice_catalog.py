@@ -250,9 +250,10 @@ _DOMAIN_RULES: dict[str, list[tuple[str, int]]] = {
 
 _VI_TONE_TRAITS = (
     "trầm ấm", "trầm", "điềm tĩnh", "điềm đạm", "nhẹ nhàng", "dịu dàng",
-    "sâu lắng", "ngọt ngào", "trong trẻo", "ấm áp", "truyền cảm", "đĩnh đạc",
-    "chuẩn mực", "rõ ràng", "mạch lạc", "sôi nổi", "năng động", "hoạt ngôn",
-    "trẻ trung", "tự nhiên", "chuyên nghiệp", "hài hước", "kịch tính", "biểu cảm",
+    "sâu lắng", "ngọt ngào", "trong trẻo", "ấm áp", "truyền cảm", "giàu ngữ điệu",
+    "cảm xúc", "đĩnh đạc", "chuẩn mực", "rõ ràng", "mạch lạc", "dứt khoát",
+    "nhanh", "sôi nổi", "năng động", "hoạt ngôn", "trẻ trung", "tự nhiên",
+    "chuyên nghiệp", "hài hước", "kịch tính", "biểu cảm",
 )
 
 _EN_TONE_TRAITS = (
@@ -323,7 +324,7 @@ def _infer_gender(record: dict) -> str:
 
 def _infer_use_case(record: dict) -> str:
     raw_uc = (record.get("useCase") or "").strip().lower()
-    if raw_uc in CANONICAL_USE_CASES:
+    if raw_uc in CANONICAL_USE_CASES and raw_uc != "conversational":
         return raw_uc
     vid = record["id"]
     if vid in CURATED_VOICES:
@@ -415,7 +416,10 @@ def normalize_voice_metadata(record: dict) -> dict:
     out = dict(record)
     out["name"] = normalize_voice_name(out["name"])
     gender = _infer_gender(out)
+    prev_uc = (out.get("useCase") or "").strip().lower()
     use_case = _infer_use_case(out)
+    if prev_uc and prev_uc != use_case and out.get("tone") in DEFAULT_TONE_BY_USE_CASE.get(prev_uc, ()):
+        out["tone"] = None
     tone = _infer_tone(out, use_case)
     description = _infer_description(out, gender, use_case, tone)
     out["gender"] = gender

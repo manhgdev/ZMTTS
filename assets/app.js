@@ -13,7 +13,39 @@
     conversational: "Đời thường · Đối thoại",
     child_novelty: "Thiếu nhi · Đặc biệt",
   };
+  const USE_CASE_SHORT = {
+    news_history: "Thời sự · Điều tra",
+    mindset_story: "Tâm lý · Sách",
+    tech_finance_edu: "Công nghệ · Khoa học",
+    viral_entertainment: "Giải trí · Viral",
+    character_acting: "Nhân vật · Phim",
+    conversational: "Đời thường · Đối thoại",
+    child_novelty: "Thiếu nhi · Đặc biệt",
+  };
+  const GENDER_LABELS = { male: "Nam", female: "Nữ" };
   const useCaseLabel = (code) => USE_CASE_LABELS[code] || code;
+  const useCaseShort = (code) => USE_CASE_SHORT[code] || USE_CASE_LABELS[code] || code;
+
+  function enrichCloudVoice(voice) {
+    if (voice.useCase && voice.tone) return voice;
+    const h = `${voice.name || ""} ${voice.description || ""}`.toLowerCase();
+    let useCase = voice.useCase;
+    if (!useCase) {
+      if (/documentar|news|journalis|investigat|crime|mystery|histor|military|anchor|serious/.test(h)) useCase = "news_history";
+      else if (/audiobook|meditat|mindful|sleep|healing|soothing|gentle|philosoph|storytell|warm|calm/.test(h)) useCase = "mindset_story";
+      else if (/e-learning|educat|tutor|explainer|corporate|finance|business|science|technic|clear/.test(h)) useCase = "tech_finance_edu";
+      else if (/commercial|promo|ads\b|tiktok|reels|shorts|youtube|social media|upbeat|energetic|sport/.test(h)) useCase = "viral_entertainment";
+      else if (/character|animat|anime|cartoon|gaming|villain|roleplay|dramatic/.test(h)) useCase = "character_acting";
+      else useCase = "conversational";
+    }
+    let tone = voice.tone;
+    if (!tone) {
+      const hits = ["deep", "warm", "calm", "soothing", "gentle", "clear", "crisp", "authoritative", "natural", "friendly", "energetic", "upbeat", "playful", "expressive"]
+        .filter((w) => h.includes(w)).slice(0, 3);
+      tone = hits.length ? hits.join(", ") : "natural, clear";
+    }
+    return { ...voice, useCase, tone };
+  }
   const DATA_URL = "data/voices.json";
   const details = new Map();
   const PAGE_SIZE = 48;
@@ -242,8 +274,9 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "facet-item";
+        btn.title = label;
         btn.setAttribute("aria-pressed", String(state.filters.useCase === val));
-        btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="count">${cnt}</span>`;
+        btn.innerHTML = `<span>${escapeHtml(val ? useCaseShort(val) : label)}</span><span class="count">${cnt}</span>`;
         btn.addEventListener("click", () => {
           rememberFacets();
           state.filters.useCase = state.filters.useCase === val ? null : val;
@@ -270,47 +303,52 @@
     card.className = `card${isActive ? " is-active" : ""}`;
     card.dataset.id = voice.id;
 
-    const cloudVoice = Boolean(voice.providerId);
-    const topic = voice.useCase ? useCaseLabel(voice.useCase) : voice.category;
-    const meta = [languageName(voice.language), voice.gender, voice.accent, topic, voice.tone,
+    const genderLabel = GENDER_LABELS[voice.gender] || voice.gender;
+    const meta = [languageName(voice.language), genderLabel, voice.accent,
       voice.duration ? formatTime(voice.duration) : null].filter(Boolean);
+    const topicBadge = voice.useCase ? useCaseShort(voice.useCase) : (voice.category || "Đa dụng");
+    const toneText = voice.tone || "";
+    const copyTarget = voice.providerId || voice.id;
+    const hasLocalDemo = (!voice.providerId || voice.audio?.startsWith("audio/"))
+      && Boolean(voice.script || (voice.script == null && voice.hasScript !== false));
     const name = escapeHtml(voice.name);
     const scriptId = `script-${voice.id}`;
+
     card.innerHTML = `
       <div class="card-top">
         <button class="card-play" type="button" aria-label="Nghe thử ${name}">${isActive && !el.audio.paused ? ICON_PAUSE : ICON_PLAY}</button>
         <div class="card-title">
-          <h3>${name}</h3>
-          <div class="sub">${escapeHtml(meta.join(" · "))}</div>
+          <h3 title="${name}">${name}</h3>
+          <div class="sub" title="${escapeHtml(meta.join(" · "))}">${escapeHtml(meta.join(" · "))}</div>
         </div>
-      </div>`;
+      </div>
+      <div class="card-traits">
+        <span class="topic-pill" title="${escapeHtml(useCaseLabel(voice.useCase || topicBadge))}">${escapeHtml(topicBadge)}</span>
+        <span class="tone-label" title="${escapeHtml(toneText)}">${escapeHtml(toneText)}</span>
+      </div>
+      <div class="card-foot">
+        ${hasLocalDemo
+          ? `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>`
+          : `<span class="script-placeholder">Bản nghe thử</span>`}
+        <button type="button" class="copy-id-btn" title="ID: ${escapeHtml(copyTarget)}">Sao chép ID</button>
+      </div>
+      ${hasLocalDemo ? `<p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>` : ""}`;
+
     card.querySelector(".card-play")?.addEventListener("click", () => playVoice(voice.id));
 
-    if (cloudVoice) {
-      card.insertAdjacentHTML("beforeend", `<div class="provider-id"><code>${escapeHtml(voice.providerId)}</code>
-        <button type="button" class="script-toggle">Sao chép ID</button></div>`);
-      const copy = card.querySelector("button.script-toggle");
-      copy.onclick = async () => {
+    const copyBtn = card.querySelector(".copy-id-btn");
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
         try {
-          await navigator.clipboard.writeText(voice.providerId);
-          copy.textContent = "Đã sao chép";
+          await navigator.clipboard.writeText(copyTarget);
+          copyBtn.textContent = "Đã sao chép";
         } catch {
-          const range = document.createRange();
-          range.selectNodeContents(card.querySelector("code"));
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          copy.textContent = "Đã chọn ID";
+          copyBtn.textContent = copyTarget;
         }
-        setTimeout(() => { copy.textContent = "Sao chép ID"; }, 1800);
+        setTimeout(() => { copyBtn.textContent = "Sao chép ID"; }, 1800);
       };
-      if (!voice.audio.startsWith("audio/")) return card;
     }
 
-    if (voice.script || (voice.script == null && voice.hasScript !== false)) {
-      card.insertAdjacentHTML("beforeend", `<button class="script-toggle" type="button" aria-expanded="false" aria-controls="${scriptId}">Xem kịch bản demo</button>
-        <p class="script" id="${scriptId}" hidden>${escapeHtml(voice.script || "")}</p>`);
-    }
     const scriptToggle = card.querySelector("[aria-controls]");
     if (scriptToggle) {
       scriptToggle.addEventListener("click", async () => {
@@ -622,7 +660,6 @@
         const labels = Object.fromEntries(cloud.labels.map(item => [item.code, item.name]));
         languages = next === "all" ? { ...labels, ...languages } : labels;
         if (!Object.hasOwn(languages, code) && code !== "vi") return selectCatalog(next, "vi");
-        renderFacets();
         if (labels[code]) {
           const data = await json("data/elevenlabs/voices/" + encodeURIComponent(code) + ".json");
           if (seq !== requestId) return;
@@ -635,9 +672,10 @@
             urls.add(voice.audio);
             const native = imported.get(voice.providerId);
             if (native && next === "all") continue;
-            state.voices.push({ ...voice, ...native, source: "elevenlabs", engine: "zmai" });
+            state.voices.push(enrichCloudVoice({ ...voice, ...native, source: "elevenlabs", engine: "zmai" }));
           }
         }
+        renderFacets();
         info.textContent = languageName(code);
       } else {
         renderFacets();
