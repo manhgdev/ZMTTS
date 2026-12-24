@@ -1,5 +1,6 @@
 """Định dạng chung cho mọi nguồn giọng trong data/voices.json."""
 import json
+import unicodedata
 from pathlib import Path
 
 CATALOG_PATH = Path(__file__).resolve().parents[1] / "data" / "voices.json"
@@ -12,6 +13,13 @@ FIELDS = (
     "id", "name", "language", "audio", "duration", "sizeKb", "script", "source",
     "saydiId", "gender", "age", "accent", "locale", "category", "useCase", "description",
 )
+
+
+def normalize_voice_name(value: str) -> str:
+    """Keep one name in the source language, without changing the ID or transcript."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Tên giọng phải là chuỗi có nội dung")
+    return unicodedata.normalize("NFC", " ".join(value.split()))
 
 
 def read_catalog(path: Path) -> list[dict]:
@@ -45,6 +53,7 @@ def write_catalog(path: Path, voices: list[dict]) -> None:
             raise ValueError(f"ID giọng trùng: {voice['id']}")
         seen.add(voice["id"])
         record = {key: voice.get(key) for key in FIELDS}
+        record["name"] = normalize_voice_name(voice["name"])
         for key in ("providerId", "sha256", "scriptSource"):
             if voice.get(key):
                 record[key] = voice[key]

@@ -22,6 +22,8 @@ class ElevenLabsTest(unittest.TestCase):
         for code, count in counts.items():
             rows = json.loads((directory / "voices" / f"{code}.json").read_bytes())["voices"]
             self.assertEqual(len(rows), count)
+            for row in rows:
+                self.assertEqual(row["name"], importer.normalize_voice_name(row["name"]))
             self.assertEqual(len({r["audio"] for r in rows}), count)
             self.assertEqual(len({" ".join(r["name"].casefold().split()) for r in rows}), count)
             for row in rows:
@@ -62,6 +64,28 @@ class ElevenLabsTest(unittest.TestCase):
             importer.playable_only(groups, results)
         results[importer.hashlib.sha256(b"two").hexdigest()] = "404"
         self.assertEqual(importer.playable_only(groups, results), {"vi": {"a": {"audio": "one"}}})
+
+    def test_new_voice_names_are_normalized_before_merge_or_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            output = cache / "out"
+            uid = "B" * 20
+            for language, names in {
+                "vi": ["  Jane – Warm  Voice ", "Jane – Warm Voice"],
+                "en": ["Mai   Anh – Giọng  Nữ", "Mai Anh – Giọng Nữ"],
+            }.items():
+                rows = [dict(id=uid, name=name) for name in names]
+                (cache / f"{language}.json").write_text(json.dumps(rows), encoding="utf-8")
+            groups = importer.read_cache(cache, output)
+            self.assertEqual(groups["en"][uid]["name"], "Mai Anh – Giọng Nữ")
+            self.assertEqual(groups["vi"][uid]["name"], "Jane – Warm Voice")
+            importer.write(groups, output)
+            original = {file: file.read_bytes() for file in output.rglob("*.json")}
+            groups["vi"][uid]["name"] = "Changed"
+            groups["en"][uid]["name"] = "  "
+            with self.assertRaises(ValueError):
+                importer.write(groups, output)
+            self.assertEqual(original, {file: file.read_bytes() for file in output.rglob("*.json")})
 
     def test_repeat_import_preserves_names_and_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,6 +134,7 @@ class ElevenLabsTest(unittest.TestCase):
             preview_url="https://example.org/en.mp3", verified_languages=[
                 dict(language="vi", preview_url="https://example.org/vi.mp3")])])
         limited = importer.HTTPError("https://example.org", 429, "limited", {"Retry-After":"15"}, None)
+        self.addCleanup(limited.close)
         with patch.object(importer.time, "sleep") as sleep, patch.object(
                 importer, "urlopen", side_effect=[limited, io.BytesIO(json.dumps(data).encode())]) as api:
             importer.refresh_catalog(groups, "test")

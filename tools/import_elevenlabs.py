@@ -11,9 +11,9 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 if __package__:
-    from .voice_catalog import LANG_MAP, _save
+    from .voice_catalog import LANG_MAP, _save, normalize_voice_name
 else:
-    from voice_catalog import LANG_MAP, _save
+    from voice_catalog import LANG_MAP, _save, normalize_voice_name
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data/elevenlabs"
@@ -41,8 +41,8 @@ def read_cache(folder, output):
             previous = {r["providerId"]: r for r in json.loads(old.read_text("utf-8"))["voices"]}
         rows = {}
         for item in json.loads(path.read_text("utf-8-sig")):
-            uid, name = item["id"], item["name"].strip()
-            if not re.fullmatch("[a-zA-Z0-9]{20}", uid) or not name:
+            uid, name = item["id"], normalize_voice_name(item.get("name"))
+            if not re.fullmatch("[a-zA-Z0-9]{20}", uid):
                 raise ValueError(f"ID hoặc tên không hợp lệ trong {path}")
             if uid in rows:
                 if rows[uid]["name"] != name:
@@ -156,7 +156,7 @@ def playable_only(groups, checks=None):
                     continue
                 if result != "ok":
                     raise ValueError(f"Chưa xác minh audio {code}/{uid}: {result}")
-            name = " ".join(row.get("name", uid).casefold().split())
+            name = normalize_voice_name(row.get("name", uid)).casefold()
             if audio in urls or name in names:
                 continue
             names.add(name)
@@ -168,6 +168,11 @@ def playable_only(groups, checks=None):
 
 
 def write(groups, output):
+    # Validate the entire import before replacing any language file.
+    groups = {
+        code: {uid: dict(row, name=normalize_voice_name(row["name"])) for uid, row in rows.items()}
+        for code, rows in groups.items()
+    }
     pages = output / "voices"
     pages.mkdir(parents=True, exist_ok=True)
     labels, ids = [], set()

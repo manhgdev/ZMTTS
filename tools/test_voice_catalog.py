@@ -4,15 +4,35 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from .voice_catalog import CATALOG_PATH, FIELDS, read_catalog, write_catalog
+from .voice_catalog import CATALOG_PATH, FIELDS, normalize_voice_name, read_catalog, write_catalog
 
 
 class CatalogTest(unittest.TestCase):
+    def test_single_display_name_is_independent_of_speech_language(self):
+        rows = [
+            dict(id="sample-vn", name="  Thắm  -  Giọng Nữ  ", language="en",
+                 audio="audio/sample-vn.mp3", script="  Nội dung  gốc! ", source="zmtts"),
+            dict(id="sample-en", name="James – Bright & Natural  [vi]", language="vi",
+                 audio="audio/sample-en.mp3", source="saydi"),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Path(directory) / "voices.json"
+            write_catalog(catalog, rows)
+            full = read_catalog(catalog)
+            self.assertEqual([v["name"] for v in full], ["Thắm - Giọng Nữ", "James – Bright & Natural [vi]"])
+            for before, after in zip(rows, full, strict=True):
+                for key in ("id", "language", "audio", "script"):
+                    self.assertEqual(before.get(key), after[key])
+            for invalid in ("  ", None, {"vi": "Tên"}):
+                with self.assertRaises(ValueError):
+                    normalize_voice_name(invalid)
+
     def test_shared_index_and_details(self):
         index = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         rows = read_catalog(CATALOG_PATH)
         self.assertEqual(len(rows), len({row["id"] for row in rows}))
         for summary, row in zip(index["voices"], rows, strict=True):
+            self.assertEqual(row["name"], normalize_voice_name(row["name"]))
             expected = set(FIELDS)
             if row["source"] == "elevenlabs":
                 expected.update(("providerId", "sha256", "scriptSource"))

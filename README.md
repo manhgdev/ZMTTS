@@ -210,6 +210,8 @@ module **Giọng Đọc AI** trong app **ZM Tool**.
 
 ## Kho giọng
 
+Mỗi giọng có một tên gốc `name` dùng chung cho mọi ngôn ngữ giao diện. Khi nhập giọng, công cụ chuẩn hóa Unicode NFC và khoảng trắng, giữ nguyên dấu, chữ hoa, tên riêng và các ký hiệu. Tên tiếng Anh và tiếng Việt đều hiển thị nguyên văn. Dùng `id` để chọn và lưu giọng, dùng `language` để lọc ngôn ngữ nói. Không cần thêm bản dịch tên vào ứng dụng.
+
 Kho offline có 30 ngôn ngữ. [Bảng thống kê theo ngôn ngữ](data/languages.json) được tính lại khi tạo danh mục. Kho gốc gồm 1.542 giọng. Các bản nhập từ ElevenLabs có định danh riêng cho từng cặp giọng và ngôn ngữ.
 
 **Tiếng Việt** gồm giọng đọc phổ thông, MC dẫn chương trình, bình luận viên bóng đá và
