@@ -4,6 +4,16 @@
 
   let languages = {};
   const languageName = (code) => languages[code] || code;
+  const USE_CASE_LABELS = {
+    news_history: "Thời sự · Điều tra · Lịch sử",
+    mindset_story: "Tâm lý · Chữa lành · Sách",
+    tech_finance_edu: "Công nghệ · Tài chính · Khoa học",
+    viral_entertainment: "Giải trí · Thể thao · Viral",
+    character_acting: "Nhân vật · Phim",
+    conversational: "Đời thường · Đối thoại",
+    child_novelty: "Thiếu nhi · Đặc biệt",
+  };
+  const useCaseLabel = (code) => USE_CASE_LABELS[code] || code;
   const DATA_URL = "data/voices.json";
   const details = new Map();
   const PAGE_SIZE = 48;
@@ -89,7 +99,7 @@
   const state = {
     voices: [],
     visible: [],
-    filters: { query: "", language: null },
+    filters: { query: "", language: null, useCase: null },
     sort: "name",
     currentId: null,
     speedIndex: 1,
@@ -118,13 +128,16 @@
   /* ---------- lọc & sắp xếp ---------- */
 
   function applyFilters() {
-    const { query, language } = state.filters;
+    const { query, language, useCase } = state.filters;
     const needle = normalize(query.trim());
 
     state.visible = state.voices.filter((voice) => {
       if (language && voice.language !== language) return false;
+      if (useCase && voice.useCase !== useCase) return false;
       if (needle && !normalize(voice.name).includes(needle)
-          && !voice.providerId?.toLowerCase().includes(needle)) return false;
+          && !voice.providerId?.toLowerCase().includes(needle)
+          && !normalize(useCaseLabel(voice.useCase || "")).includes(needle)
+          && !normalize(voice.tone || "").includes(needle)) return false;
       return true;
     });
 
@@ -218,7 +231,34 @@
         totals.set(code, (totals.get(code) || 0) + count);
     }
     const counts = [...totals].sort(([a], [b]) => languageName(a).localeCompare(languageName(b), "vi"));
-    el.facets.replaceChildren(buildFacet("Ngôn ngữ", "language", counts));
+    const sections = [];
+    const topicCounts = [...countBy("useCase")].filter(([k]) => Boolean(k))
+      .sort(([a], [b]) => Object.keys(USE_CASE_LABELS).indexOf(a) - Object.keys(USE_CASE_LABELS).indexOf(b));
+    if (topicCounts.length) {
+      const topicSection = document.createElement("section");
+      topicSection.className = "facet";
+      topicSection.innerHTML = `<h2>Chủ đề / Chất giọng</h2>`;
+      const addTopicBtn = (val, label, cnt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "facet-item";
+        btn.setAttribute("aria-pressed", String(state.filters.useCase === val));
+        btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="count">${cnt}</span>`;
+        btn.addEventListener("click", () => {
+          rememberFacets();
+          state.filters.useCase = state.filters.useCase === val ? null : val;
+          renderFacets();
+          renderGrid();
+          closeSidebar();
+        });
+        topicSection.appendChild(btn);
+      };
+      addTopicBtn(null, "Mọi chủ đề", state.voices.length);
+      topicCounts.forEach(([val, cnt]) => addTopicBtn(val, useCaseLabel(val), cnt));
+      sections.push(topicSection);
+    }
+    sections.push(buildFacet("Ngôn ngữ", "language", counts));
+    el.facets.replaceChildren(...sections);
     restoreFacets();
   }
 
@@ -231,7 +271,8 @@
     card.dataset.id = voice.id;
 
     const cloudVoice = Boolean(voice.providerId);
-    const meta = [languageName(voice.language), voice.gender, voice.accent, voice.category,
+    const topic = voice.useCase ? useCaseLabel(voice.useCase) : voice.category;
+    const meta = [languageName(voice.language), voice.gender, voice.accent, topic, voice.tone,
       voice.duration ? formatTime(voice.duration) : null].filter(Boolean);
     const name = escapeHtml(voice.name);
     const scriptId = `script-${voice.id}`;
@@ -483,7 +524,7 @@
         selectCatalog(source, "vi");
         return;
       }
-      state.filters = { query: "", language: null };
+      state.filters = { query: "", language: null, useCase: null };
       el.search.value = "";
       renderFacets();
       renderGrid();
@@ -548,7 +589,7 @@
     window.scrollTo(0, 0);
     source = next;
     sources.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.source === next)));
-    state.filters = { query: "", language: code };
+    state.filters = { query: "", language: code, useCase: null };
     state.voices = [];
     state.visible = [];
     state.sort = el.sort.value = "name";
